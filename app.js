@@ -210,7 +210,9 @@ function orgSuggest(e) {
 // ("Schmidtea mediterranea"), then single words; only exact scientific or common names count, so
 // "Hydra regeneration" can't become a species.
 async function organismFromWords(text) {
-  const w = text.split(" ").filter(x => x.length >= 3 && !V.filler.includes(x) && !V.generic.includes(x) && !/^\d+$/.test(x));
+  // words that name a data type, tissue or condition are never tried ("metagenomes" is a taxonomy entry, not an organism)
+  const known = new Set([...V.dataTypes.flatMap(d => [d.key, ...d.syn]), ...V.tissues.flat(), ...V.conditions.flat()].flatMap(x => x.toLowerCase().split(/[\s-]+/)));
+  const w = text.split(" ").filter(x => x.length >= 3 && !V.filler.includes(x) && !V.generic.includes(x) && !/^\d+$/.test(x) && !known.has(x) && !known.has(x.replace(/s$/, "")));
   const tries = uniq([...w.slice(0, -1).map((x, i) => x + " " + w[i + 1]), ...w]);
   const look = async t => {
     for (const name of [t, t.replace(/s$/, "")]) {
@@ -218,7 +220,8 @@ async function organismFromWords(text) {
         const r = await timed(`${EBI}/ena/taxonomy/rest/any-name/${encodeURIComponent(name)}`);
         if (!r.ok) continue;
         const j = await r.json();
-        const hit = j.find(x => x.rank === "species") || j[0];
+        const ok = j.filter(x => !/metagenome|environmental|unidentified|synthetic|construct/i.test(x.scientificName));
+        const hit = ok.find(x => x.rank === "species") || ok[0];
         if (hit) return { found: t, name: hit.scientificName, taxid: +hit.taxId };
       } catch {}
     }

@@ -61,11 +61,15 @@ window.DF_SOURCES = (() => {
       const fields = ["condition", "gene", "tissue"].filter(k => F[k]).map(k => String(F[k]).replace(/["()]/g, " ").split(/\s+/).filter(w => w.length > 2));
       const run = async strict => {
         const term = (strict ? fields : fields.slice(0, 1)).map(ws => ws.join(" AND ")).filter(Boolean).join(" AND ");
+        // try the exact phrase first ("long covid"); fall back to every word when the phrase finds little
+        const phrase = (strict ? fields : fields.slice(0, 1)).map(ws => ws.length > 1 ? `"${ws.join(" ")}"` : ws[0]).filter(Boolean).join(" AND ");
+        if (phrase !== term) { const p = await get(`https://clinicaltrials.gov/api/v2/studies?pageSize=100&countTotal=true&query.term=${encodeURIComponent(phrase)}`).catch(() => null);
+          if (p && (p.totalCount || 0) >= 10) return toItems(p); }
         if (!term) return { total: 0, items: [] };
-        const j = await get(`https://clinicaltrials.gov/api/v2/studies?pageSize=100&countTotal=true&query.term=${encodeURIComponent(term)}`);
-        return { total: j.totalCount || 0, items: (j.studies || []).map(st => { const p = st.protocolSection || {}, id = p.identificationModule || {};
-          return { study: id.nctId, title: clip(id.briefTitle), desc: clip(`${p.statusModule?.overallStatus || ""}. ${p.descriptionModule?.briefSummary || ""}`), link: `https://clinicaltrials.gov/study/${id.nctId}`, dk: "clinical", source: "clinicaltrials" }; }) };
+        return toItems(await get(`https://clinicaltrials.gov/api/v2/studies?pageSize=100&countTotal=true&query.term=${encodeURIComponent(term)}`));
       };
+      const toItems = j => ({ total: j.totalCount || 0, items: (j.studies || []).map(st => { const p = st.protocolSection || {}, id = p.identificationModule || {};
+          return { study: id.nctId, title: clip(id.briefTitle), desc: clip(`${p.statusModule?.overallStatus || ""}. ${p.descriptionModule?.briefSummary || ""}`), link: `https://clinicaltrials.gov/study/${id.nctId}`, dk: "clinical", source: "clinicaltrials" }; }) });
       return strictThenLoose(run, fields);
     } },
 
