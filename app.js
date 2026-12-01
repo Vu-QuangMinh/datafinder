@@ -318,7 +318,7 @@ async function fetchRuns(F) {
   let [cnt, a, b] = await Promise.all([
     enaPost("count", { query: looseQ }).catch(() => null),
     enaPost("search", { query: strictQ, fields: ENA_FIELDS, limit: "2000" }).catch(() => null),
-    both ? enaPost("search", { query: looseQ, fields: ENA_FIELDS, limit: "1500" }).catch(() => null) : []
+    both ? enaPost("search", { query: looseQ, fields: ENA_FIELDS, limit: "500" }).catch(() => null) : []
   ]);
   // never show "0 studies" silently: if ENA counted runs but sent no list, treat it as a failed answer so the user can retry
   if (a === null && (b === null || !b.length)) throw new Error("ENA search failed");
