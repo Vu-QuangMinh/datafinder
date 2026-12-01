@@ -10,7 +10,7 @@ const EBI = "https://www.ebi.ac.uk";
 const ENA_FIELDS = "run_accession,study_accession,study_title,experiment_title,sample_title,sample_description,library_strategy,library_source,library_layout,instrument_model,read_count,fastq_ftp,fastq_bytes,tissue_type,cell_type,dev_stage,strain,first_public,scientific_name";
 const TIERS = [["very", "Very similar"], ["somewhat", "Somewhat close"], ["not", "Not similar"]];
 const SCORED = ["dataType", "gene", "tissue", "condition", "control"];
-const LABEL = { dataType: "data type", gene: "gene", tissue: "tissue", condition: "condition", control: "control", organism: "organism" };
+const LABEL = { dataType: "what was measured", gene: "gene", tissue: "tissue", condition: "condition", control: "control", organism: "organism" };
 
 const state = { run: 0, fields: null, papers: null, data: null, tab: "papers", ptier: "very", dtier: "very", demo: false, question: "" };
 
@@ -155,11 +155,11 @@ async function olsSynonyms(term) {
 const FIELD_ORDER = ["organism", "dataType", "condition", "control", "tissue", "gene"];
 function renderFields(F) {
   state.fields = F;
-  const dtOpts = `<option value="">Any data type</option>` + V.dataTypes.filter(d => d.key !== "other").map(d => `<option value="${d.key}"${F.dataType === d.key ? " selected" : ""}>${esc(d.label)}</option>`).join("");
-  const box = (k, input, hint) => `<div class="field${k === "organism" ? " req" : ""}"><label for="f-${k}">${esc(LABEL[k][0].toUpperCase() + LABEL[k].slice(1))}${k === "organism" ? " <span>required</span>" : ""}</label>${input}${hint || ""}</div>`;
+  const dtOpts = `<option value="">Everything (all kinds, split by type)</option>` + V.dataTypes.filter(d => d.key !== "other").map(d => `<option value="${d.key}"${F.dataType === d.key ? " selected" : ""}>${esc(d.label)}</option>`).join("");
+  const box = (k, input, hint) => `<div class="field${k === "organism" ? " req" : ""}"><label for="f-${k}">${esc(LABEL[k][0].toUpperCase() + LABEL[k].slice(1))}${k === "organism" ? " <span>required</span>" : k === "dataType" ? " <span class=\"opt\">optional</span>" : ""}</label>${input}${hint || ""}</div>`;
   const syn = k => `<input class="syn" id="s-${k}" value="${esc((F.syn[k] || []).filter(s => s !== String(F[k]).toLowerCase()).join(", "))}" placeholder="also search for… (comma separated)" aria-label="${LABEL[k]} synonyms">`;
   $("#fields").innerHTML = FIELD_ORDER.map(k => {
-    if (k === "dataType") return box(k, `<select id="f-dataType">${dtOpts}</select>`, `<p class="hint">Leave on “Any” to see every kind.</p>`);
+    if (k === "dataType") return box(k, `<select id="f-dataType">${dtOpts}</select>`, `<p class="hint">Leave on “Everything” to search all sources. Results are split by data type.</p>`);
     if (k === "organism") return box(k, `<input id="f-organism" list="orgs" value="${esc(F.organism)}" placeholder="e.g. Caenorhabditis elegans" autocomplete="off">`, `<p class="hint" id="taxhint">${F.organism ? "" : "Start typing a species name."}</p>`);
     return box(k, `<input id="f-${k}" value="${esc(F[k])}" placeholder="${{ condition: "e.g. hypoxia", control: "e.g. control", tissue: "e.g. liver (optional)", gene: "e.g. hif-1 (optional)" }[k]}">`, syn(k) + (k === "condition" && F.condition ? `<p class="hint" id="condhint">${F.recognized ? "Recognised. Related words are added above; edit them freely." : "Not in our word list yet, so it will be searched as typed and word by word."}</p>` : ""));
   }).join("");
@@ -252,7 +252,7 @@ function score(F, text, dtMatch) {
   const n = used.filter(k => hit[k]).length, r = used.length ? n / used.length : 1;
   return { hit, tier: r === 1 ? "very" : r >= 0.5 ? "somewhat" : "not" };
 }
-const chips = (F, s) => SCORED.filter(k => F[k]).map(k => `<span class="chip ${s.hit[k] ? "yes" : "no"}">${s.hit[k] ? "✓" : "✗"} ${LABEL[k]}</span>`).join("");
+const chips = (F, s) => SCORED.filter(k => F[k]).map(k => `<span class="chip ${s.hit[k] ? "yes" : "no"}">${s.hit[k] ? "✓" : "✗"} ${k === "dataType" ? "data type" : LABEL[k]}</span>`).join("");
 
 /* ---------- papers (Europe PMC) ---------- */
 const q = t => `"${t.replace(/"/g, "")}"`;
@@ -505,14 +505,16 @@ function dataHTML(D, F) {
   const order = V.dataTypes.map(d => d.key).sort((a, b) => (b === F.dataType) - (a === F.dataType));
   const tierBar = !runs.length ? "" : `<div class="dl"><span>All ${fmtN(runs.length)} runs in this group, ${fmtB(runs.reduce((a, r) => a + runBytes(r), 0))}:</span>
     <button data-dl="csv" data-scope="tier">Metadata CSV</button><button data-dl="sh" data-scope="tier">Download script</button><button data-dl="txt" data-scope="tier">Link list</button></div>`;
-  return note + tierBar + order.map(k => {
+  const present = order.filter(k => groups.some(g => g.dk === k));
+  const jump = present.length > 1 ? `<nav class="jump" aria-label="Data types in this group">${present.map(k => `<a href="#dt-${k}">${esc(V.dataTypes.find(d => d.key === k).label)} <b>${groups.filter(g => g.dk === k).length}</b></a>`).join("")}</nav>` : "";
+  return note + jump + tierBar + order.map(k => {
     const gs = groups.filter(g => g.dk === k);
     if (!gs.length) return "";
     const d = V.dataTypes.find(d => d.key === k), n = gs.reduce((a, g) => a + g.runs.length, 0);
     const pipe = d.pipeline
       ? `<div class="pipe"><span class="plabel">Suggested pipeline: <a href="${d.pipeline.url}" target="_blank" rel="noopener">${esc(d.pipeline.name)}</a></span><ol>${d.pipeline.steps.map(([s, t]) => `<li><small>${esc(s)}</small>${esc(t)}</li>`).join("")}</ol></div>`
       : `<div class="pipe"><span class="plabel">No standard pipeline is suggested for this data type yet.</span></div>`;
-    return `<section class="dtype">
+    return `<section class="dtype" id="dt-${k}">
       <header><h3>${esc(d.label)}</h3><span class="count">${gs.length} ${gs.length === 1 ? "study" : "studies"}${n ? `, ${fmtN(n)} runs` : ""}</span>
       ${n ? `<span class="dlmini"><button data-dl="csv" data-scope="${k}">CSV</button><button data-dl="sh" data-scope="${k}">Script</button></span>` : ""}</header>
       ${pipe}

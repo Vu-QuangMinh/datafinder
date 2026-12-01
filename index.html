@@ -58,6 +58,11 @@ details.how li{margin:6px 0}
 .field.req{border-color:var(--ink);border-width:2px}
 .field label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
 .field label span{color:var(--red);font-weight:500;font-size:13px;margin-left:4px}
+.field label span.opt{color:var(--mute)}
+nav.jump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+nav.jump a{border:1px solid var(--line);padding:5px 10px;font-size:14px;color:var(--ink);text-decoration:none;background:var(--soft)}
+nav.jump a:hover{border-color:var(--ink)}
+nav.jump b{margin-left:4px}
 .field input,.field select{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--mute);border-radius:0;background:var(--bg);color:var(--ink)}
 .field input.syn{margin-top:6px;font-size:14px;padding:6px 8px;border-color:var(--line);color:var(--mute)}
 .hint{margin:6px 0 0;font-size:13px;color:var(--mute)}
@@ -130,7 +135,7 @@ footer p{max-width:85ch;margin:.3rem 0}
   <h1>Data Finder</h1>
   <p class="lede">Ask a biology question. See the papers and public data that already exist for it (sequencing, microarrays, proteomics, metabolomics, structures, images, clinical trials and more) before you spend money generating your own.</p>
   <form class="q" id="qform">
-    <input id="question" autocomplete="off" placeholder="What [data type] exists for [gene] in [tissue] of [organism] under [condition] compared to [control]?" aria-label="Your question">
+    <input id="question" autocomplete="off" placeholder="What [data type, optional] exists for [gene] in [tissue] of [organism] under [condition] compared to [control]?" aria-label="Your question">
     <button class="go" type="submit">Read my question</button>
   </form>
   <p class="exlabel">Or try an example:</p>
@@ -171,9 +176,9 @@ footer p{max-width:85ch;margin:.3rem 0}
   <p>“Similar” means how many of your question's fields appear in a paper's title and abstract, or in a study's titles and sample descriptions. It is a word match, so always check the study yourself.</p>
 </div></footer>
 
-<script src="vocab.js?v=10"></script>
+<script src="vocab.js?v=11"></script>
 <script src="snapshot.js" onerror="this.remove()"></script>
-<script src="sources.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="sources.js?v=11"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
