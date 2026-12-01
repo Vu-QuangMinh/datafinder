@@ -66,7 +66,12 @@ nav.jump b{margin-left:4px}
 .field input,.field select{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--mute);border-radius:0;background:var(--bg);color:var(--ink)}
 .field input.syn{margin-top:6px;font-size:14px;padding:6px 8px;border-color:var(--line);color:var(--mute)}
 .hint{margin:6px 0 0;font-size:13px;color:var(--mute)}
-.actions{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+/* rephrased question and the search button share a row; the button lines up with the first line of the question */
+.readrow{display:flex;align-items:flex-start;gap:20px;margin:0 0 18px}
+.readrow #sentence{flex:1;margin:0}
+.readrow .go{flex:none;white-space:nowrap}
+#fform > .status{margin:-6px 0 14px}
+@media(max-width:600px){.readrow{flex-direction:column;gap:12px}}
 .status{margin:0;font-size:15px;color:var(--mute)}
 .status.err{color:var(--red);font-weight:600}
 #results{border-top:4px solid var(--ink)}
@@ -143,14 +148,14 @@ footer p{max-width:85ch;margin:.3rem 0}
 <section class="band" id="fieldsWrap" hidden><div class="wrap">
   <form id="fform">
     <p class="readlabel">We read your question as:</p>
-    <p id="sentence"></p>
+    <div class="readrow">
+      <p id="sentence"></p>
+      <button class="go" type="submit">Search public data</button>
+    </div>
+    <p class="status" id="status" hidden></p>
     <ul class="tips" id="readtips" hidden></ul>
     <div id="fields"></div>
     <datalist id="orgs"></datalist>
-    <div class="actions">
-      <button class="go" type="submit">Search public data</button>
-      <p class="status" id="status" hidden></p>
-    </div>
   </form>
 </div></section>
 
@@ -180,9 +185,9 @@ footer p{max-width:85ch;margin:.3rem 0}
   <p>“Similar” means how many of your question's fields appear in a paper's title and abstract, or in a study's titles and sample descriptions. It is a word match, so always check the study yourself.</p>
 </div></footer>
 
-<script src="vocab.js?v=15"></script>
+<script src="vocab.js?v=16"></script>
 <script src="snapshot.js" onerror="this.remove()"></script>
-<script src="sources.js?v=15"></script>
-<script src="app.js?v=15"></script>
+<script src="sources.js?v=16"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>
