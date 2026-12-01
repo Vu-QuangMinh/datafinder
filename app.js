@@ -629,7 +629,7 @@ function showSnapshot(failed) {
 
 /* ---------- wiring ---------- */
 $("#examples").innerHTML = V.examples.map(e => `<button type="button">${esc(e)}</button>`).join("");
-$("#examples").addEventListener("click", e => { if (e.target.tagName === "BUTTON") { $("#question").value = e.target.textContent; readQuestion(); } });
+$("#examples").addEventListener("click", e => { if (e.target.tagName === "BUTTON") { $("#question").value = e.target.textContent; readQuestion(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
 $("#qform").addEventListener("submit", e => { e.preventDefault(); readQuestion(); });
 $("#fform").addEventListener("submit", e => { e.preventDefault(); search(); });
 $("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { state.tab = b.dataset.tab; state.userTab = true; renderResults(); } });
