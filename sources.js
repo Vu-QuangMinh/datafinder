@@ -55,9 +55,11 @@ window.DF_SOURCES = (() => {
     } },
 
     // human studies only
-    clinical: { name: "ClinicalTrials.gov", humanOnly: true, run: async (org, fields) => {
+    // uses only the words you typed (not the synonym lists), because trial records match synonyms too loosely
+    clinical: { name: "ClinicalTrials.gov", humanOnly: true, run: async (org, _fields, F) => {
+      const fields = ["condition", "gene", "tissue"].filter(k => F[k]).map(k => [F[k]]);
       const run = async strict => {
-        const term = (strict ? fields : fields.slice(0, 1)).map(t => `(${t.slice(0, 8).map(x => `"${x}"`).join(" OR ")})`).join(" AND ");
+        const term = (strict ? fields : fields.slice(0, 1)).map(t => `(${t.map(x => `"${String(x).replace(/"/g, "")}"`).join(" OR ")})`).join(" AND ");
         if (!term) return { total: 0, items: [] };
         const j = await get(`https://clinicaltrials.gov/api/v2/studies?pageSize=100&countTotal=true&query.term=${encodeURIComponent(term)}`);
         return { total: j.totalCount || 0, items: (j.studies || []).map(st => { const p = st.protocolSection || {}, id = p.identificationModule || {};
