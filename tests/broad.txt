@@ -1,0 +1,33 @@
+# Broad-scope questions (new data types, less common organisms). Written BEFORE the expansion code; first run = unseen score.
+# question | taxid | data type | condition word | tissue | gene | control
+## broad
+planarian regeneration after amputation | 79327 | - | regeneration | - | - | -
+Hydra regeneration | 6087 | - | regeneration | - | - | -
+ground squirrel hibernation liver metabolomics | 43179 | metabolomics | hibernation | liver | - | -
+killifish aging brain | 105023 | - | aging | brain | - | -
+axolotl limb regeneration rna-seq | 8296 | rnaseq | regeneration | limb | - | -
+naked mole rat hypoxia | 10181 | - | hypoxia | - | - | -
+crystal structure of human HIF1A | 9606 | structure | - | - | HIF1A | -
+protein structures for zebrafish hemoglobin | 7955 | structure | - | - | hemoglobin | -
+mouse liver metabolomics high fat diet | 10090 | metabolomics | high fat diet | liver | - | -
+lipidomics of human plasma in obesity | 9606 | metabolomics | obesity | plasma | - | -
+microscopy images of zebrafish embryos | 7955 | imaging | - | embryos | - | -
+electron microscopy of mouse brain synapses | 10090 | imaging | - | brain | - | -
+clinical trials of metformin in human aging | 9606 | clinical | metformin | - | - | -
+microarray data for rat liver under fasting | 10116 | array | fasting | liver | - | -
+affymetrix arrays arabidopsis drought | 3702 | array | drought | - | - | -
+proteomics of yeast under heat shock | 4932 | proteomics | heat shock | - | - | -
+any datasets on honey bee pesticide exposure | 7460 | datasets | pesticide | - | - | -
+medaka temperature sex determination | 8090 | - | temperature | - | - | -
+sea urchin embryo development | 7668 | - | development | embryo | - | -
+Nematostella regeneration | 45351 | - | regeneration | - | - | -
+cavefish eye loss | 7994 | - | eye loss | eye | - | -
+stickleback salinity adaptation | 69293 | - | salinity | - | - | -
+zebra finch song learning brain | 59729 | - | song learning | brain | - | -
+marmoset brain imaging | 9483 | imaging | - | brain | - | -
+Plasmodium falciparum drug resistance genomes | 5833 | wgs | drug resistance | - | - | -
+Chlamydomonas nitrogen starvation | 3055 | - | nitrogen starvation | - | - | -
+tomato fruit metabolome | 4081 | metabolomics | - | fruit | - | -
+octopus arm regeneration | 37653 | - | regeneration | arm | - | -
+Daphnia exposed to microplastics | 6669 | - | microplastic | - | - | -
+silkworm silk gland transcriptome | 7091 | rnaseq | - | silk gland | - | -

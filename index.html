@@ -128,7 +128,7 @@ footer p{max-width:85ch;margin:.3rem 0}
 <body>
 <header class="band top"><div class="wrap">
   <h1>Data Finder</h1>
-  <p class="lede">Ask a biology question. See the papers and the public sequencing data that already exist for it, before you spend money generating your own.</p>
+  <p class="lede">Ask a biology question. See the papers and public data that already exist for it (sequencing, microarrays, proteomics, metabolomics, structures, images, clinical trials and more) before you spend money generating your own.</p>
   <form class="q" id="qform">
     <input id="question" autocomplete="off" placeholder="What [data type] exists for [gene] in [tissue] of [organism] under [condition] compared to [control]?" aria-label="Your question">
     <button class="go" type="submit">Read my question</button>
@@ -139,7 +139,7 @@ footer p{max-width:85ch;margin:.3rem 0}
     <ol>
       <li><b>Your question is split into boxes</b>: organism, data type, condition, control, tissue and gene. Check them before searching; you can edit any box.</li>
       <li><b>Each box is widened with related words</b> from built-in word lists and biology ontologies (for example “anaerobic” also searches anoxia and hypoxia). Edit the “also search for” line to add or remove words.</li>
-      <li><b>Papers</b> come from Europe PMC. <b>Data</b> comes from ENA, which holds all of NCBI SRA. Results that mention every box come first.</li>
+      <li><b>Papers</b> come from Europe PMC. <b>Data</b> comes from ENA (all of NCBI SRA) plus GEO, PRIDE, MetaboLights, PDBe, BioImage Archive, ClinicalTrials.gov and DataCite. Pick a data type to search only its database. Results that mention every box come first.</li>
       <li><b>Similarity</b>: “Very similar” mentions all your boxes, “Somewhat close” at least half, “Not similar” fewer. It is a word match on titles, abstracts and sample descriptions, so always check a study before using it.</li>
       <li><b>Tips for good results</b>: always name the organism; use common words for the condition (“heat stress” works better than “38 °C for 2 h”); add a tissue to narrow big results; leave the gene empty unless it's central.</li>
     </ol>
@@ -167,12 +167,13 @@ footer p{max-width:85ch;margin:.3rem 0}
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <p>Data comes live from public databases: Europe PMC (papers), ENA, which mirrors NCBI SRA and DDBJ (sequencing runs), PRIDE (proteomics) and EBI's Ontology Lookup Service (synonyms). Nothing is stored and no AI is used.</p>
+  <p>Data comes live from public databases: Europe PMC (papers); ENA, which mirrors NCBI SRA and DDBJ (sequencing); NCBI GEO (microarrays); PRIDE (proteomics); MetaboLights (metabolomics); PDBe (protein structures); BioImage Archive and EMPIAR (imaging); ClinicalTrials.gov (human trials); DataCite, which indexes Zenodo, Figshare and Dryad (other datasets); NCBI Taxonomy and EBI's Ontology Lookup Service (names and synonyms). Nothing is stored and no AI is used.</p>
   <p>“Similar” means how many of your question's fields appear in a paper's title and abstract, or in a study's titles and sample descriptions. It is a word match, so always check the study yourself.</p>
 </div></footer>
 
-<script src="vocab.js?v=7"></script>
+<script src="vocab.js?v=8"></script>
 <script src="snapshot.js" onerror="this.remove()"></script>
-<script src="app.js?v=7"></script>
+<script src="sources.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

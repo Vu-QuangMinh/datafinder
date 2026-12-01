@@ -1,0 +1,782 @@
+[
+ {
+  "group": "broad",
+  "q": "planarian regeneration after amputation",
+  "taxid": "79327",
+  "dt": "-",
+  "cond": "regeneration",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Schmidtea mediterranea",
+   "d": "",
+   "c": "regeneration amputation",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "Hydra regeneration",
+  "taxid": "6087",
+  "dt": "-",
+  "cond": "regeneration",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Hydra vulgaris",
+   "d": "",
+   "c": "regeneration",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "ground squirrel hibernation liver metabolomics",
+  "taxid": "43179",
+  "dt": "metabolomics",
+  "cond": "hibernation",
+  "tissue": "liver",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Ictidomys tridecemlineatus",
+   "d": "metabolomics",
+   "c": "hibernation",
+   "t": "liver",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "killifish aging brain",
+  "taxid": "105023",
+  "dt": "-",
+  "cond": "aging",
+  "tissue": "brain",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Nothobranchius furzeri",
+   "d": "",
+   "c": "aging",
+   "t": "brain",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "axolotl limb regeneration rna-seq",
+  "taxid": "8296",
+  "dt": "rnaseq",
+  "cond": "regeneration",
+  "tissue": "limb",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Ambystoma mexicanum",
+   "d": "rnaseq",
+   "c": "regeneration",
+   "t": "limb",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "naked mole rat hypoxia",
+  "taxid": "10181",
+  "dt": "-",
+  "cond": "hypoxia",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Heterocephalus glaber",
+   "d": "",
+   "c": "hypoxia",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "crystal structure of human HIF1A",
+  "taxid": "9606",
+  "dt": "structure",
+  "cond": "-",
+  "tissue": "-",
+  "gene": "HIF1A",
+  "control": "-",
+  "F": {
+   "o": "Homo sapiens",
+   "d": "structure",
+   "c": "",
+   "t": "",
+   "g": "HIF1A",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "protein structures for zebrafish hemoglobin",
+  "taxid": "7955",
+  "dt": "structure",
+  "cond": "-",
+  "tissue": "-",
+  "gene": "hemoglobin",
+  "control": "-",
+  "F": {
+   "o": "Danio rerio",
+   "d": "structure",
+   "c": "hemoglobin",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": false,
+   "tissue": true,
+   "gene": false,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "mouse liver metabolomics high fat diet",
+  "taxid": "10090",
+  "dt": "metabolomics",
+  "cond": "high fat diet",
+  "tissue": "liver",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Mus musculus",
+   "d": "metabolomics",
+   "c": "high fat diet",
+   "t": "liver",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "lipidomics of human plasma in obesity",
+  "taxid": "9606",
+  "dt": "metabolomics",
+  "cond": "obesity",
+  "tissue": "plasma",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Homo sapiens",
+   "d": "metabolomics",
+   "c": "obesity",
+   "t": "plasma",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "microscopy images of zebrafish embryos",
+  "taxid": "7955",
+  "dt": "imaging",
+  "cond": "-",
+  "tissue": "embryos",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Danio rerio",
+   "d": "imaging",
+   "c": "",
+   "t": "embryos",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "electron microscopy of mouse brain synapses",
+  "taxid": "10090",
+  "dt": "imaging",
+  "cond": "-",
+  "tissue": "brain",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Mus musculus",
+   "d": "imaging",
+   "c": "",
+   "t": "brain synapses",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "clinical trials of metformin in human aging",
+  "taxid": "9606",
+  "dt": "clinical",
+  "cond": "metformin",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Homo sapiens",
+   "d": "clinical",
+   "c": "metformin aging",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "microarray data for rat liver under fasting",
+  "taxid": "10116",
+  "dt": "array",
+  "cond": "fasting",
+  "tissue": "liver",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Rattus norvegicus",
+   "d": "array",
+   "c": "fasting",
+   "t": "liver",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "affymetrix arrays arabidopsis drought",
+  "taxid": "3702",
+  "dt": "array",
+  "cond": "drought",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Arabidopsis thaliana",
+   "d": "array",
+   "c": "drought",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "proteomics of yeast under heat shock",
+  "taxid": "4932",
+  "dt": "proteomics",
+  "cond": "heat shock",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Saccharomyces cerevisiae",
+   "d": "proteomics",
+   "c": "heat shock",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "any datasets on honey bee pesticide exposure",
+  "taxid": "7460",
+  "dt": "datasets",
+  "cond": "pesticide",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Apis mellifera",
+   "d": "datasets",
+   "c": "pesticide",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "medaka temperature sex determination",
+  "taxid": "8090",
+  "dt": "-",
+  "cond": "temperature",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Oryzias latipes",
+   "d": "",
+   "c": "temperature sex determination",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "sea urchin embryo development",
+  "taxid": "7668",
+  "dt": "-",
+  "cond": "development",
+  "tissue": "embryo",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Strongylocentrotus purpuratus",
+   "d": "",
+   "c": "development",
+   "t": "embryo",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "Nematostella regeneration",
+  "taxid": "45351",
+  "dt": "-",
+  "cond": "regeneration",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Nematostella vectensis",
+   "d": "",
+   "c": "regeneration",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "cavefish eye loss",
+  "taxid": "7994",
+  "dt": "-",
+  "cond": "eye loss",
+  "tissue": "eye",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Astyanax mexicanus",
+   "d": "",
+   "c": "eye loss",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": false,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "stickleback salinity adaptation",
+  "taxid": "69293",
+  "dt": "-",
+  "cond": "salinity",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Gasterosteus aculeatus",
+   "d": "",
+   "c": "salinity adaptation",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "zebra finch song learning brain",
+  "taxid": "59729",
+  "dt": "-",
+  "cond": "song learning",
+  "tissue": "brain",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Taeniopygia guttata",
+   "d": "",
+   "c": "song learning",
+   "t": "brain",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "marmoset brain imaging",
+  "taxid": "9483",
+  "dt": "imaging",
+  "cond": "-",
+  "tissue": "brain",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Callithrix jacchus",
+   "d": "imaging",
+   "c": "",
+   "t": "brain",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "Plasmodium falciparum drug resistance genomes",
+  "taxid": "5833",
+  "dt": "wgs",
+  "cond": "drug resistance",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Plasmodium falciparum",
+   "d": "wgs",
+   "c": "drug resistance",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "Chlamydomonas nitrogen starvation",
+  "taxid": "3055",
+  "dt": "-",
+  "cond": "nitrogen starvation",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Chlamydomonas reinhardtii",
+   "d": "",
+   "c": "nitrogen starvation",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "tomato fruit metabolome",
+  "taxid": "4081",
+  "dt": "metabolomics",
+  "cond": "-",
+  "tissue": "fruit",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Solanum lycopersicum",
+   "d": "metabolomics",
+   "c": "",
+   "t": "fruit",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "octopus arm regeneration",
+  "taxid": "37653",
+  "dt": "-",
+  "cond": "regeneration",
+  "tissue": "arm",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Octopus bimaculoides",
+   "d": "",
+   "c": "regeneration",
+   "t": "arm",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "Daphnia exposed to microplastics",
+  "taxid": "6669",
+  "dt": "-",
+  "cond": "microplastic",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Daphnia pulex",
+   "d": "",
+   "c": "microplastics",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "broad",
+  "q": "silkworm silk gland transcriptome",
+  "taxid": "7091",
+  "dt": "rnaseq",
+  "cond": "-",
+  "tissue": "silk gland",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Bombyx mori",
+   "d": "rnaseq",
+   "c": "",
+   "t": "silk gland",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ }
+]

@@ -323,8 +323,8 @@
   "F": {
    "o": "Mus musculus",
    "d": "",
-   "c": "embryonic differentiation",
-   "t": "stem cells",
+   "c": "differentiation",
+   "t": "embryonic stem cells",
    "g": "",
    "k": ""
   },
@@ -427,7 +427,7 @@
   "F": {
    "o": "Mesocricetus auratus",
    "d": "",
-   "c": "sars cov 2",
+   "c": "sars-cov-2",
    "t": "lung",
    "g": "",
    "k": ""

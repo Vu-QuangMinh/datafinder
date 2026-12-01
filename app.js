@@ -70,15 +70,20 @@ function parseQuestion(q) {
   const used = []; // words already explained by organism, data type, tissue or gene
   const org = bestMatch(q, ORGS);
   if (org) { F.organism = V.organisms.find(o => o.name.toLowerCase() === org.group[0]).name; used.push(org.m); }
-  else { const m = q.match(/\b([A-Z][a-z]+\.?\s[a-z]{3,})\b/); if (m) { F.organism = m[1]; used.push(m[1].toLowerCase()); } }
+
 
   const dt = bestMatch(q, V.dataTypes.map(d => [d.label.toLowerCase(), ...d.syn]));
-  if (dt) { F.dataType = V.dataTypes.find(d => d.label.toLowerCase() === dt.group[0]).key; used.push(dt.m); }
+  if (dt) { F.dataType = V.dataTypes.find(d => d.label.toLowerCase() === dt.group[0]).key; used.push(dt.m, ...dt.group); } // all words for this data type are used up
 
   const cond = bestMatch(main, V.conditions);
   const tisText = cond ? norm(main).replace(" " + cond.m + " ", " ") : main;
   const tis = bestMatch(tisText, V.tissues);
-  if (tis) { F.tissue = tis.term; F.syn.tissue = tis.group; used.push(tis.m); }
+  if (tis) {
+    F.tissue = tis.term; F.syn.tissue = tis.group; used.push(tis.m);
+    // a second tissue word ("brain synapses") is kept too, as part of the same box
+    const tis2 = bestMatch(norm(tisText).replace(" " + tis.m + " ", " "), V.tissues.filter(g => g !== tis.group));
+    if (tis2) { F.tissue = `${tis2.term} ${tis.term}`; F.syn.tissue = [...tis.group, ...tis2.group]; used.push(tis2.m); }
+  }
   else {
     const m = main.match(/\bin\s+(?:the\s+)?([a-z][a-z \-]{2,30}?)\s+(?:of|from|under)\b/i);
     if (m && !bestMatch(m[1], ORGS)) { F.tissue = clean(m[1]); used.push(F.tissue.toLowerCase()); }
@@ -195,17 +200,26 @@ function orgSuggest(e) {
   }, 300);
 }
 // when no organism was recognised, try the leftover words (and pairs of words) as species names
+// Exact-name lookup in NCBI Taxonomy (via ENA) for organisms not in our list. Word pairs are tried first
+// ("Schmidtea mediterranea"), then single words; only exact scientific or common names count, so
+// "Hydra regeneration" can't become a species.
 async function organismFromWords(text) {
-  const w = text.split(" ").filter(x => x.length >= 3 && !V.filler.includes(x) && !V.generic.includes(x));
-  const tries = [...w.slice(0, -1).map((x, i) => x + " " + w[i + 1]), ...w];
-  for (const t of tries.slice(0, 8)) {
-    try {
-      const j = await (await fetch(`${EBI}/ena/taxonomy/rest/suggest-for-search/${encodeURIComponent(t)}?limit=5`)).json();
-      const hit = j.find(x => [x.scientificName, x.commonName].some(n => n && (n.toLowerCase() === t || n.toLowerCase() === t.replace(/s$/, ""))));
-      if (hit) return { found: t, name: hit.scientificName };
-    } catch {}
-  }
-  return null;
+  const w = text.split(" ").filter(x => x.length >= 3 && !V.filler.includes(x) && !V.generic.includes(x) && !/^\d+$/.test(x));
+  const tries = uniq([...w.slice(0, -1).map((x, i) => x + " " + w[i + 1]), ...w]);
+  const look = async t => {
+    for (const name of [t, t.replace(/s$/, "")]) {
+      try {
+        const r = await timed(`${EBI}/ena/taxonomy/rest/any-name/${encodeURIComponent(name)}`);
+        if (!r.ok) continue;
+        const j = await r.json();
+        const hit = j.find(x => x.rank === "species") || j[0];
+        if (hit) return { found: t, name: hit.scientificName, taxid: +hit.taxId };
+      } catch {}
+    }
+    return null;
+  };
+  const hits = await Promise.all(tries.slice(0, 10).map(look));
+  return hits.find(Boolean) || null;
 }
 async function resolveOrganism(name) {
   const t = name.toLowerCase();
@@ -314,6 +328,7 @@ function enaQuery(F, strict = true) {
 const timed = (url, opt = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 45000); return fetch(url, { ...opt, signal: c.signal }).finally(() => clearTimeout(t)); };
 const enaPost = (path, p) => timed(`${EBI}/ena/portal/api/${path}`, { method: "POST", body: new URLSearchParams({ result: "read_run", format: "json", ...p }) }).then(r => r.ok ? r.json() : Promise.reject(r.status));
 async function fetchRuns(F) {
+  if (F.dataType && !SEQ_TYPES.includes(F.dataType)) return { skipped: true, total: 0, runs: [], query: "" };
   const strictQ = enaQuery(F, true), looseQ = enaQuery(F, false), both = strictQ !== looseQ;
   let [cnt, a, b] = await Promise.all([
     enaPost("count", { query: looseQ }).catch(() => null),
@@ -328,14 +343,14 @@ async function fetchRuns(F) {
   const seen = new Set(a.map(r => r.run_accession)), runs = [...a, ...b.filter(r => !seen.has(r.run_accession))];
   return { query: looseQ, strict: a.length, loose: both, total: cnt ? +(cnt.count ?? cnt[0]?.count ?? runs.length) : runs.length, runs };
 }
-async function fetchPride(F) {
-  if (F.dataType && F.dataType !== "proteomics") return [];
-  const kw = termsFor(F, "condition")[0] || termsFor(F, "tissue")[0] || termsFor(F, "gene")[0] || F.organismName;
-  try {
-    const j = await (await fetch(`${EBI}/pride/ws/archive/v2/search/projects?keyword=${encodeURIComponent(kw)}&pageSize=100`)).json();
-    return (Array.isArray(j) ? j : []).filter(p => JSON.stringify(p).toLowerCase().includes(F.organismName.toLowerCase()))
-      .map(p => ({ accession: p.accession, title: p.title, description: p.projectDescription || "", date: p.publicationDate || "" }));
-  } catch { return []; }
+// Other databases (see sources.js). With "Any data type" all are searched; otherwise only the one for that type.
+const SEQ_TYPES = V.dataTypes.filter(d => d.strategies.length || d.key === "scrnaseq" || d.key === "metagenome").map(d => d.key);
+async function fetchOther(F) {
+  const S = window.DF_SOURCES, want = F.dataType ? [F.dataType] : Object.keys(S);
+  const keys = want.filter(k => S[k] && !(S[k].humanOnly && F.taxid !== 9606));
+  const fields = MAIN.filter(k => F[k]).map(k => termsFor(F, k));
+  const out = await Promise.all(keys.map(k => S[k].run(orgTerms(F), fields, F).then(r => ({ k, ...r })).catch(() => ({ k, failed: true, total: 0, items: [] }))));
+  return out.map(o => ({ ...o, name: S[o.k].name }));
 }
 function processData(F, raw) {
   const groups = new Map();
@@ -346,10 +361,11 @@ function processData(F, raw) {
     g.runs.push(r);
     g.text += ` ${r.experiment_title} ${r.sample_title} ${r.sample_description} ${r.tissue_type} ${r.cell_type} ${r.dev_stage} ${r.strain}`;
   }
-  for (const p of raw.pride || []) groups.set(p.accession, { study: p.accession, title: p.title, dk: "proteomics", runs: [], pride: true, text: `${p.title} ${p.description}` });
+  for (const src of raw.other || []) for (const it of src.items) if (it.study && !groups.has(it.study))
+    groups.set(it.study, { study: it.study, title: it.title, dk: it.dk, runs: [], ext: it, srcName: src.name, text: `${it.title} ${it.desc}` });
   const list = [...groups.values()];
   for (const g of list) g.s = score(F, g.text, F.dataType ? g.dk === F.dataType : undefined);
-  return { total: raw.total, strict: raw.strict, loose: raw.loose, query: raw.query, groups: list, prideCount: (raw.pride || []).length };
+  return { total: raw.total, strict: raw.strict, loose: raw.loose, query: raw.query, groups: list, other: (raw.other || []).map(o => ({ name: o.name, total: o.total, failed: o.failed })), enaSkipped: raw.skipped };
 }
 
 /* ---------- search ---------- */
@@ -378,7 +394,10 @@ async function search() {
   const arrived = which => { if (!state.userTab && state[which === "papers" ? "data" : "papers"].loading) state.tab = which; renderResults(); };
   const papersP = retry(fetchPapers).then(p => { if (run !== state.run) return; state.papers = processPapers(F, p); arrived("papers"); })
     .catch(() => { if (run !== state.run) return; state.papers = { failed: true, total: 0, open: [], closed: [] }; renderResults(); });
-  const dataP = Promise.all([retry(fetchRuns), fetchPride(F)]).then(([d, pr]) => { if (run !== state.run) return; state.data = processData(F, { ...d, pride: pr }); arrived("data"); })
+  const dataP = Promise.all([retry(fetchRuns).catch(e => ({ failed: true, total: 0, runs: [], query: "" })), fetchOther(F)]).then(([d, other]) => {
+      if (run !== state.run) return;
+      if (d.failed && other.every(o => o.failed || !o.items.length)) throw new Error("no data source answered");
+      state.data = processData(F, { ...d, other }); state.data.enaFailed = d.failed; arrived("data"); })
     .catch(() => { if (run !== state.run) return; state.data = { failed: true, total: 0, groups: [] }; renderResults(); });
   await Promise.all([papersP, dataP]);
   if (run === state.run && state.papers.failed && state.data.failed && window.SNAPSHOT) showSnapshot(true);
@@ -391,9 +410,14 @@ async function readQuestion() {
   state.question = text;
   const F = parseQuestion(text);
   if (F.control) F.syn.control = controlSyn(F);
-  if (!F.organism && F.condition) {
-    const o = await organismFromWords(F.condition.toLowerCase());
-    if (o) { F.organism = o.name; F.condition = F.condition.toLowerCase().replace(o.found, "").replace(/\s+/g, " ").trim(); }
+  if (!F.organism) {
+    const o = await organismFromWords(norm(text).replace(/-/g, " ").trim());
+    if (o) {
+      F.organism = o.name;
+      const drop = x => (x || "").toLowerCase().replace(o.found, "").replace(/\s+/g, " ").trim();
+      F.condition = drop(F.condition); F.tissue = drop(F.tissue);
+      F.unused = (F.unused || []).filter(u => !o.found.split(" ").includes(u));
+    }
   }
   renderFields(F);
   // widen condition and tissue with ontology synonyms
@@ -415,12 +439,13 @@ const runBytes = r => (r.fastq_bytes || "").split(";").reduce((a, b) => a + (+b 
 
 function resultTips(P, D, F) {
   const t = [], filled = MAIN.filter(k => F[k]);
-  if (D.failed) D = { total: NaN, groups: [] }; // unknown, not zero
+  if (D.failed) D = { failed: true, total: NaN, groups: [] }; // unknown, not zero
   if (P.failed) P = { total: NaN, open: [], closed: [] };
-  if (D.total === 0 && P.total === 0) t.push("Nothing found. Try a broader or different word for the condition, or check the organism name.");
+  const nStudies = D.groups.length;
+  if (!D.failed && nStudies === 0 && P.total === 0) t.push("Nothing found. Try a broader or different word for the condition, or check the organism name.");
   else {
     if (D.loose && D.strict === 0 && D.total) t.push(`No dataset mentions all of ${filled.map(k => LABEL[k]).join(" + ")}, so the data shown matches your ${LABEL[filled[0]]} only. Try removing the ${filled.slice(1).map(k => LABEL[k]).join(" or ")}.`);
-    if (D.total === 0) t.push("No sequencing data mentions these words. Study titles are short, so try a simpler or more common term for the condition.");
+    if (!D.failed && nStudies === 0) t.push("No dataset mentions these words. Study titles are short, so try a simpler or more common term for the condition.");
     if (D.total > 3000 || (P.strict ?? P.total) > 5000) t.push(`That's a lot of results. Narrow it by adding ${["tissue", "gene"].filter(k => !F[k]).concat(F.dataType ? [] : ["a data type"]).join(", ") || "more specific words"}.`);
   }
   return t.length ? `<ul class="tips">${t.map(x => `<li>${x}</li>`).join("")}</ul>` : "";
@@ -473,10 +498,12 @@ function papersHTML(P, F) {
 function dataHTML(D, F) {
   const groups = D.groups.filter(g => g.s.tier === state.dtier);
   const runs = groups.flatMap(g => g.runs);
-  const note = `<p class="note">Found ${fmtN(D.total)} sequencing runs in ENA (mirrors NCBI SRA and DDBJ)${D.prideCount ? ` and ${D.prideCount} PRIDE proteomics projects` : ""}, in ${fmtN(D.groups.length)} studies. Each study is grouped by how many of your fields its titles and sample descriptions mention.${D.total > D.groups.reduce((a, g) => a + g.runs.length, 0) ? ` Showing ${fmtN(D.groups.reduce((a, g) => a + g.runs.length, 0))} of them: every run that matches all your fields, then others that match your main field. Add detail to narrow it.` : ""}</p>`;
+  const srcs = [D.enaSkipped ? null : D.enaFailed ? "ENA sequencing runs: no answer" : `ENA (all of NCBI SRA) ${fmtN(D.total)} sequencing runs`,
+    ...(D.other || []).map(o => o.failed ? `${o.name}: no answer` : `${o.name} ${fmtN(o.total)}`)].filter(Boolean);
+  const note = `<p class="note">Searched: ${srcs.map(esc).join(" · ")}. ${fmtN(D.groups.length)} studies shown in total. Each is grouped by how many of your fields its title and description mention.${D.total > D.groups.reduce((a, g) => a + g.runs.length, 0) ? ` Showing ${fmtN(D.groups.reduce((a, g) => a + g.runs.length, 0))} of them: every run that matches all your fields, then others that match your main field. Add detail to narrow it.` : ""}</p>`;
   if (!groups.length) return note + `<p class="empty">No studies in this group.</p>`;
   const order = V.dataTypes.map(d => d.key).sort((a, b) => (b === F.dataType) - (a === F.dataType));
-  const tierBar = `<div class="dl"><span>All ${fmtN(runs.length)} runs in this group, ${fmtB(runs.reduce((a, r) => a + runBytes(r), 0))}:</span>
+  const tierBar = !runs.length ? "" : `<div class="dl"><span>All ${fmtN(runs.length)} runs in this group, ${fmtB(runs.reduce((a, r) => a + runBytes(r), 0))}:</span>
     <button data-dl="csv" data-scope="tier">Metadata CSV</button><button data-dl="sh" data-scope="tier">Download script</button><button data-dl="txt" data-scope="tier">Link list</button></div>`;
   return note + tierBar + order.map(k => {
     const gs = groups.filter(g => g.dk === k);
@@ -494,8 +521,8 @@ function dataHTML(D, F) {
   }).join("");
 }
 function studyHTML(g, F) {
-  if (g.pride) return `<details class="study"><summary><span class="acc">${esc(g.study)}</span> <span class="stitle">${esc(g.title)}</span><span class="chips">${chips(F, g.s)}</span></summary>
-    <p class="muted">Mass-spec project in PRIDE. Raw files are listed on its page: <a href="https://www.ebi.ac.uk/pride/archive/projects/${esc(g.study)}" target="_blank" rel="noopener">open ${esc(g.study)}</a></p></details>`;
+  if (g.ext) return `<details class="study"><summary><span class="acc">${esc(g.study)}</span> <span class="stitle">${esc(g.title)}</span><span class="chips">${chips(F, g.s)}<span class="chip tag">${esc(g.srcName)}</span></span></summary>
+    ${g.ext.desc ? `<p class="abs">${esc(g.ext.desc)}</p>` : ""}<p class="meta"><a href="${esc(g.ext.link)}" target="_blank" rel="noopener">Open ${esc(g.study)} in ${esc(g.srcName)}</a> to see and download its files.</p></details>`;
   const rows = g.runs.map(r => `<tr><td><a href="https://www.ebi.ac.uk/ena/browser/view/${esc(r.run_accession)}" target="_blank" rel="noopener">${esc(r.run_accession)}</a></td>
     <td class="wrap">${esc(r.sample_title || r.experiment_title)}</td><td>${esc((r.library_layout || "").toLowerCase())}</td><td class="num">${fmtN(r.read_count)}</td>
     <td class="files">${fastqs(r).map(u => `<a href="${esc(u)}">${(u.match(/_(\d)\.f(ast)?q/) || [])[1] ? "R" + u.match(/_(\d)\.f(ast)?q/)[1] : "FASTQ"}</a>`).join(" ") || "<span class='muted'>none</span>"} <small>${fmtB(runBytes(r))}</small></td></tr>`).join("");
@@ -556,5 +583,6 @@ $("#tabs").addEventListener("click", e => { const b = e.target.closest("button")
 $("#subtabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { state[state.tab === "papers" ? "ptier" : "dtier"] = b.dataset.tier; renderResults(); } });
 $("#panel").addEventListener("click", e => { const b = e.target.closest("button[data-dl]"); if (b) download(b.dataset.dl, b.dataset.scope); });
 if (window.SNAPSHOT) showSnapshot(false);
+window.__df2 = { readQuestion, search, state, setQuestion: q => { $("#question").value = q; } };
 window.__df = { parseQuestion, controlSyn, paperQuery, enaQuery, score, classify, state };
 }
