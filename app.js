@@ -282,7 +282,9 @@ const enaSafe = t => t.toLowerCase().replace(/[^a-z0-9 \-]/g, "").trim();
 function enaQuery(F, strict = true) {
   const clause = k => {
     const kw = uniq(termsFor(F, k).map(enaSafe)).filter(t => t.length >= 4 || (k === "gene" && t.length >= 3)).slice(0, 8);
-    return kw.length ? `(${kw.flatMap(t => ["study_title", "experiment_title", "sample_title", "sample_description"].map(f => `${f}="*${t}*"`)).join(" OR ")})` : "";
+    // ENA wildcards only match within one word, so "crude oil" becomes *crude* AND *oil* in the same field
+    const one = (f, t) => { const w = t.split(/[\s-]+/).filter(x => x.length >= 2); return w.length > 1 ? `(${w.map(x => `${f}="*${x}*"`).join(" AND ")})` : `${f}="*${w[0] || t}*"`; };
+    return kw.length ? `(${kw.flatMap(t => ["study_title", "experiment_title", "sample_title", "sample_description"].map(f => one(f, t))).join(" OR ")})` : "";
   };
   const fields = MAIN.filter(k => F[k]);
   const parts = [`tax_tree(${F.taxid})`, ...(strict ? fields : fields.slice(0, 1)).map(clause).filter(Boolean)];
