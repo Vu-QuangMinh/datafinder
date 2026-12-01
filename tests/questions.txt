@@ -1,0 +1,104 @@
+# question | taxid | data type | condition word | tissue | gene | control   ("-" = not in question)
+## good
+What RNA-seq exists for HIF1A in liver of mouse under hypoxia compared to normoxia? | 10090 | rnaseq | hypoxia | liver | HIF1A | normoxia
+What ChIP-seq exists for daf-16 in intestine of Caenorhabditis elegans under starvation compared to fed? | 6239 | chip | starvation | intestine | daf-16 | fed
+What single-cell RNA-seq exists in brain of zebrafish under heat stress compared to control? | 7955 | scrnaseq | heat stress | brain | - | control
+What ATAC-seq exists in T cells of human under infection compared to healthy? | 9606 | atac | infection | t cells | - | healthy
+What DNA methylation data exists in liver of rat under high fat diet compared to chow? | 10116 | methyl | high fat diet | liver | - | chow
+What RNA-seq exists in roots of Arabidopsis thaliana under drought compared to well-watered? | 3702 | rnaseq | drought | roots | - | well-watered
+What proteomics exists in muscle of mouse under exercise compared to sedentary? | 10090 | proteomics | exercise | muscle | - | sedentary
+What WGS exists for Escherichia coli under antibiotic treatment compared to untreated? | 562 | wgs | antibiotic | - | - | untreated
+What miRNA-seq exists in heart of pig under ischemia compared to sham? | 9823 | smallrna | ischemia | heart | - | sham
+What RNA-seq exists for TP53 in fibroblasts of human under radiation compared to control? | 9606 | rnaseq | radiation | fibroblasts | TP53 | control
+## middle
+RNA-seq of zebrafish exposed to cadmium versus control | 7955 | rnaseq | cadmium | - | - | control
+Is there transcriptome data for Drosophila under cold stress? | 7227 | rnaseq | cold | - | - | -
+single cell data mouse lung after influenza infection vs mock | 10090 | scrnaseq | infection | lung | - | mock
+methylation in arabidopsis leaves under salt stress | 3702 | methyl | salt | leaves | - | -
+yeast RNA-seq under oxidative stress with hydrogen peroxide compared to untreated | 4932 | rnaseq | oxidative | - | - | untreated
+Any ChIP-seq on H3K27me3 in mouse embryos? | 10090 | chip | - | embryos | H3K27me3 | -
+What data exist for C. elegans under anaerobic versus control? | 6239 | - | anaerobic | - | - | control
+proteomics of human plasma in diabetes patients vs healthy | 9606 | proteomics | diabetes | plasma | - | healthy
+rice RNA-seq under submergence | 4530 | rnaseq | submergence | - | - | -
+maize leaf transcriptome during drought | 4577 | rnaseq | drought | leaf | - | -
+Mouse hippocampus RNA-seq after traumatic brain injury vs sham | 10090 | rnaseq | traumatic brain injury | hippocampus | - | sham
+zebrafish larvae treated with bisphenol A vs vehicle | 7955 | - | bisphenol a | larvae | - | vehicle
+microbiome of mice fed high fat diet compared to chow | 10090 | metagenome | high fat diet | - | - | chow
+WGS of Pseudomonas aeruginosa isolates from cystic fibrosis patients | 287 | wgs | cystic fibrosis | - | - | -
+RNA-seq for daf-2 mutant worms vs wild type | 6239 | rnaseq | mutant | - | daf-2 | wild type
+human macrophages stimulated with LPS RNA-seq | 9606 | rnaseq | lps | macrophages | - | -
+chicken embryos heat stress transcriptome | 9031 | rnaseq | heat stress | embryos | - | -
+ATAC-seq in human neurons from Alzheimer's patients | 9606 | atac | alzheimer | neurons | - | -
+cow mammary gland RNA-seq during mastitis | 9913 | rnaseq | mastitis | mammary gland | - | -
+What RNA-seq data is available for zebrafish in oil contaminated water? | 7955 | rnaseq | oil | - | - | -
+## bad
+what rna seq data available for zebra fish in oil contaminated water ? | 7955 | rnaseq | oil | - | - | -
+rnaseq worms hypoxia | 6239 | rnaseq | hypoxia | - | - | -
+zebrafsh heat shock data | 7955 | - | heat shock | - | - | -
+mouse liver | 10090 | - | - | liver | - | -
+do we have anything on mice and alcohol | 10090 | - | alcohol | - | - | -
+celegans aging | 6239 | - | aging | - | - | -
+drosphila starvation rna | 7227 | rnaseq | starvation | - | - | -
+humna lung cancer single cell | 9606 | scrnaseq | cancer | lung | - | -
+arabidopsis drougth | 3702 | - | drought | - | - | -
+fish exposed to microplastics | - | - | microplastic | - | - | -
+rats on keto diet | 10116 | - | keto | - | - | -
+hif1a knock out mouse heart | 10090 | - | knockout | heart | hif1a | -
+yeast glucose starvation | 4932 | - | starvation | - | - | -
+e coli antibiotic resistance genomes | 562 | wgs | antibiotic | - | - | -
+pig gut microbiome antibiotics | 9823 | metagenome | antibiotic | gut | - | -
+mice sleep deprivation brain | 10090 | - | sleep deprivation | brain | - | -
+human blood covid | 9606 | - | covid | blood | - | -
+worms on paraquat | 6239 | - | paraquat | - | - | -
+zebrafish regeneration fin | 7955 | - | regeneration | fin | - | -
+mouse retina light damage vs dark | 10090 | - | light damage | retina | - | dark
+rice salt | 4530 | - | salt | - | - | -
+flies high sugar diet | 7227 | - | high sugar | - | - | -
+human t-cells exhaustion tumor | 9606 | - | tumor | t-cells | - | -
+mouse obesity adipose tissue rnaseq | 10090 | rnaseq | obesity | adipose | - | -
+c. elegans dauer | 6239 | - | dauer | - | - | -
+worms vs bacteria pathogen PA14 infection | 6239 | - | infection | - | - | -
+zebra fish embryo ethanol | 7955 | - | ethanol | embryo | - | -
+mouse stroke | 10090 | - | stroke | - | - | -
+Mus musculus depresion model chronic stress | 10090 | - | chronic stress | - | - | -
+human liver NAFLD | 9606 | - | nafld | liver | - | -
+data on worms living longer | 6239 | - | lifespan | - | - | -
+neurons dying in parkinsons mouse | 10090 | - | parkinson | neurons | - | -
+tomato fruit ripening | 4081 | - | ripening | fruit | - | -
+pseudomonas biofilm | 287 | - | biofilm | - | - | -
+mosquito blood meal | 7157 | - | blood meal | - | - | -
+honey bee pesticide | 7460 | - | pesticide | - | - | -
+salmon sea lice infection | 8030 | - | infection | - | - | -
+oysters ocean acidification | - | - | acidification | - | - | -
+corals heat bleaching | - | - | heat | - | - | -
+any data | - | - | - | - | - | -
+hypoxia | - | - | hypoxia | - | - | -
+RNAseq | - | rnaseq | - | - | - | -
+I want to study how fish react to oil spills, has anyone sequenced that? | - | - | oil | - | - | -
+did someone already do rna-seq on c elegans under low oxygen | 6239 | rnaseq | low oxygen | - | - | -
+mice + cocaine + brain | 10090 | - | cocaine | brain | - | -
+arabidopsis root hair phosphate starvation | 3702 | - | phosphate starvation | root | - | -
+mouse kidney after sepsis vs sham | 10090 | - | sepsis | kidney | - | sham
+zebrafish hearts regenerating after cryoinjury | 7955 | - | cryoinjury | hearts | - | -
+human ipsc derived cardiomyocytes doxorubicin | 9606 | - | doxorubicin | cardiomyocytes | - | -
+fly wing disc irradiated | 7227 | - | irradiated | wing disc | - | -
+yeast ethanol tolerance | 4932 | - | ethanol | - | - | -
+E.coli heat | 562 | - | heat | - | - | -
+mice germ free vs conventional | 10090 | - | germ free | - | - | conventional
+worms RNAi of hsf-1 heat | 6239 | - | rnai | - | hsf-1 | -
+Danio rerio liver arsenic | 7955 | - | arsenic | liver | - | -
+mouse lung fibrosis bleomycin | 10090 | - | bleomycin | lung | - | -
+human brain aging methylation | 9606 | methyl | aging | brain | - | -
+maize nitrogen deficiency | 4577 | - | nitrogen deficiency | - | - | -
+rats spinal cord injury | 10116 | - | spinal cord injury | - | - | -
+chickens salmonella | 9031 | - | salmonella | - | - | -
+cattle heat stress milk | 9913 | - | heat stress | milk | - | -
+human skin UV | 9606 | - | uv | skin | - | -
+Xenopus tail regeneration | 8355 | - | regeneration | tail | - | -
+mouse microglia LPS single-cell | 10090 | scrnaseq | lps | microglia | - | -
+arabidopsis flg22 | 3702 | - | flg22 | - | - | -
+worms cold tolerance | 6239 | - | cold | - | - | -
+zebrafish hypoxia gills | 7955 | - | hypoxia | gills | - | -
+mouse testis heat | 10090 | - | heat | testis | - | -
+human placenta preeclampsia | 9606 | - | preeclampsia | placenta | - | -
+fly brain sleep | 7227 | - | sleep | brain | - | -

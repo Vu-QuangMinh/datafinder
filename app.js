@@ -19,10 +19,13 @@ function lev(a, b) {
   const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
   for (let j = 1; j <= b.length; j++) d[0][j] = j;
   for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+  {
     d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); // swapped letters count once
+  }
   return d[a.length][b.length];
 }
-const norm = s => " " + s.toLowerCase().replace(/[?!,;:()"]/g, " ").replace(/\.\s*$/, "").replace(/\s+/g, " ").trim() + " ";
+const norm = s => " " + s.toLowerCase().replace(/[^a-z0-9.\-' ]/g, " ").replace(/\.\s*$/, "").replace(/\s+/g, " ").trim() + " ";
 
 // exact phrase, or a close spelling for single words of 6+ letters
 function findPhrase(text, phrase) {
@@ -30,10 +33,15 @@ function findPhrase(text, phrase) {
   if (t.includes(" " + p + " ")) return p;
   if (t.replace(/-/g, " ").includes(" " + p.replace(/-/g, " ") + " ")) return p; // crude-oil = crude oil
   for (const suf of ["s", "es"]) if (t.includes(" " + p + suf + " ")) return p + suf; // livers = liver
+  if (!p.includes(" ") && p.length === 5) {
+    const sorted = x => [...x].sort().join("");
+    for (const tok of t.split(" ")) if (tok.length === 5 && sorted(tok) === sorted(p) && lev(tok, p) <= 2) return tok;
+  }
   if (!p.includes(" ") && p.length >= 6) {
     for (const tok of t.split(" ")) {
-      if (tok.length < 4 || Math.abs(tok.length - p.length) > 2) continue;
-      if (lev(tok, p) <= (p.length >= 8 ? 2 : 1)) return tok;
+      // typos rarely change the first letter (stops degeneration -> regeneration); two typos only in long words
+      if (tok.length < 4 || tok[0] !== p[0] || Math.abs(tok.length - p.length) > 2) continue;
+      if (lev(tok, p) <= (p.length >= 11 ? 2 : 1)) return tok;
     }
   }
   return null;
@@ -67,7 +75,9 @@ function parseQuestion(q) {
   const dt = bestMatch(q, V.dataTypes.map(d => [d.label.toLowerCase(), ...d.syn]));
   if (dt) { F.dataType = V.dataTypes.find(d => d.label.toLowerCase() === dt.group[0]).key; used.push(dt.m); }
 
-  const tis = bestMatch(main, V.tissues);
+  const cond = bestMatch(main, V.conditions);
+  const tisText = cond ? norm(main).replace(" " + cond.m + " ", " ") : main;
+  const tis = bestMatch(tisText, V.tissues);
   if (tis) { F.tissue = tis.term; F.syn.tissue = tis.group; used.push(tis.m); }
   else {
     const m = main.match(/\bin\s+(?:the\s+)?([a-z][a-z \-]{2,30}?)\s+(?:of|from|under)\b/i);
@@ -79,15 +89,16 @@ function parseQuestion(q) {
   const geneLike = w => /^[a-z]{2,5}-\d+[a-z]?$/i.test(w) || (/^[A-Za-z][A-Za-z0-9]{1,9}$/.test(w) && /\d/.test(w)) || /^[A-Z][A-Z0-9]{2,9}$/.test(w);
   const forM = main.match(/\bfor\s+(?:the\s+)?(?:gene\s+)?([A-Za-z0-9\-]+)/);
   if (forM && geneLike(forM[1]) && !notGene(forM[1])) F.gene = forM[1];
-  else for (const w of q.split(/[\s,?()]+/)) if (w && geneLike(w) && !notGene(w) && !/^\d/.test(w) && !findPhrase(F.organism, w)) { F.gene = w; break; }
+  else for (const w of q.split(/[\s,?()]+/)) if (w && geneLike(w) && (/\d/.test(w) || /^[a-z]+-/i.test(w)) && !notGene(w) && !/^\d/.test(w) && !findPhrase(F.organism, w)) { F.gene = w; break; }
   if (F.gene) used.push(F.gene.toLowerCase());
 
   // whatever is left of the question (minus filler words) describes the condition
   const dash = x => x.replace(/-/g, " ");
   let rest = dash(norm(main));
+  const myOrg = V.organisms.find(o => o.name === F.organism);
+  if (myOrg) used.push(myOrg.name.toLowerCase(), ...myOrg.syn); // drop every name of the organism, not just the one matched
   for (const u of used) rest = rest.split(" " + dash(u) + " ").join(" ");
-  rest = rest.split(" ").filter(w => w && !V.filler.includes(w)).join(" ");
-  const cond = bestMatch(main, V.conditions);
+  rest = rest.split(" ").filter(w => w && !V.filler.includes(w) && !V.generic.includes(w)).join(" ");
   if (cond) {
     F.syn.condition = cond.group;
     if (cond.m !== cond.term.toLowerCase()) rest = norm(rest).split(" " + dash(cond.m) + " ").join(" " + dash(cond.term) + " ").trim(); // fix spelling
@@ -167,6 +178,19 @@ function orgSuggest(e) {
     } catch {}
   }, 300);
 }
+// when no organism was recognised, try the leftover words (and pairs of words) as species names
+async function organismFromWords(text) {
+  const w = text.split(" ").filter(x => x.length >= 3 && !V.filler.includes(x) && !V.generic.includes(x));
+  const tries = [...w.slice(0, -1).map((x, i) => x + " " + w[i + 1]), ...w];
+  for (const t of tries.slice(0, 8)) {
+    try {
+      const j = await (await fetch(`${EBI}/ena/taxonomy/rest/suggest-for-search/${encodeURIComponent(t)}?limit=5`)).json();
+      const hit = j.find(x => [x.scientificName, x.commonName].some(n => n && (n.toLowerCase() === t || n.toLowerCase() === t.replace(/s$/, ""))));
+      if (hit) return { found: t, name: hit.scientificName };
+    } catch {}
+  }
+  return null;
+}
 async function resolveOrganism(name) {
   const t = name.toLowerCase();
   const local = V.organisms.find(o => o.name.toLowerCase() === t || o.syn.includes(t));
@@ -208,7 +232,8 @@ function orgTerms(F) {
   return uniq([F.organismName, sp ? `${g[0]}. ${sp}` : "", ...F.organismCommon.filter(c => !generic.includes(c)).slice(0, 3)]);
 }
 function paperQuery(F) {
-  const kw = uniq([...termsFor(F, "condition"), ...termsFor(F, "tissue"), ...termsFor(F, "gene"), ...termsFor(F, "dataType").slice(0, 5)]).slice(0, 30);
+  let kw = uniq([...termsFor(F, "condition"), ...termsFor(F, "tissue"), ...termsFor(F, "gene")]).slice(0, 30);
+  if (!kw.length) kw = termsFor(F, "dataType").slice(0, 5);
   return `(${orgTerms(F).map(q).join(" OR ")})` + (kw.length ? ` AND (${kw.map(q).join(" OR ")})` : "");
 }
 async function fetchPapers(F) {
@@ -300,11 +325,13 @@ async function search() {
   $("#taxhint").textContent = `NCBI Taxonomy ${org.taxid}: ${org.name} (includes strains and subspecies)`;
   setStatus("Searching Europe PMC, ENA and PRIDE…");
   try {
-    const [p, d, pr] = await Promise.all([fetchPapers(F), fetchRuns(F), fetchPride(F)]);
+    const retry = f => f(F).catch(() => new Promise(r => setTimeout(r, 1500)).then(() => f(F)));
+    const [p, d, pr] = await Promise.allSettled([retry(fetchPapers), retry(fetchRuns), fetchPride(F)]);
+    if (p.status === "rejected" && d.status === "rejected") throw p.reason;
     state.fields = F; state.demo = false;
-    state.papers = processPapers(F, p);
-    state.data = processData(F, { ...d, pride: pr });
-    setStatus("");
+    state.papers = processPapers(F, p.value || { total: 0, query: "", results: [] });
+    state.data = processData(F, { ...(d.value || { total: 0, query: "", runs: [] }), pride: pr.value || [] });
+    setStatus(p.status === "rejected" ? "Europe PMC (papers) didn't answer, so only data is shown. Try again in a minute for papers." : d.status === "rejected" ? "ENA (sequencing data) didn't answer, so only papers are shown. Try again in a minute for data." : "", p.status === "rejected" || d.status === "rejected");
     renderResults();
   } catch (e) {
     if (window.SNAPSHOT) return showSnapshot(true);
@@ -319,6 +346,10 @@ async function readQuestion() {
   state.question = text;
   const F = parseQuestion(text);
   if (F.control) F.syn.control = controlSyn(F);
+  if (!F.organism && F.condition) {
+    const o = await organismFromWords(F.condition.toLowerCase());
+    if (o) { F.organism = o.name; F.condition = F.condition.toLowerCase().replace(o.found, "").replace(/\s+/g, " ").trim(); }
+  }
   renderFields(F);
   // widen condition and tissue with ontology synonyms
   for (const k of ["condition", "tissue"]) {

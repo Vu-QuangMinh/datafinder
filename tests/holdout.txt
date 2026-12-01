@@ -1,0 +1,33 @@
+# Held-out messy questions, written after tuning and never used to tune the word lists.
+# question | taxid | data type | condition word | tissue | gene | control
+## holdout
+zebrafish brains after methamphetamine | 7955 | - | methamphetamine | brain | - | -
+rnaseq on mouse pancreas islets high glucose | 10090 | rnaseq | glucose | islets | - | -
+human kidney transplant rejection biopsies | 9606 | - | rejection | kidney | - | -
+dros lifespan dietary restriction | 7227 | - | dietary restriction | - | - | -
+arabidopsis shade avoidance | 3702 | - | shade | - | - | -
+worm intestine pathogen infection rna | 6239 | rnaseq | infection | intestine | - | -
+mous liver circadian time course | 10090 | - | circadian | liver | - | -
+human colon tumor vs normal adjacent tissue | 9606 | - | tumor | colon | - | normal
+yeast heat shock chip | 4932 | chip | heat shock | - | - | -
+pigs fed antibiotics gut bacteria | 9823 | - | antibiotic | gut | - | -
+rice blast fungus infection leaves | 4530 | - | infection | leaves | - | -
+single nucleus brain human schizophrenia | 9606 | scrnaseq | schizophrenia | brain | - | -
+mouse embryonic stem cells differentiation | 10090 | - | differentiation | stem cells | - | -
+zebrafish lateral line hair cells neomycin | 7955 | - | neomycin | hair cells | - | -
+celegans neurons cold shock | 6239 | - | cold | neurons | - | -
+bovine muscle heat | 9913 | - | heat | muscle | - | -
+hamster sars-cov-2 lung | 10036 | - | sars-cov-2 | lung | - | -
+mice treated with tamoxifen liver | 10090 | - | tamoxifen | liver | - | -
+wheat drought roots methylation | 4565 | methyl | drought | roots | - | -
+human pbmc vaccine response | 9606 | - | vaccine | pbmc | - | -
+fruitfly ovary starvation | 7227 | - | starvation | ovary | - | -
+soybean flooding | 3847 | - | flooding | - | - | -
+e. coli biofilm antibiotics vs planktonic | 562 | - | antibiotic | - | - | planktonic
+rat heart myocardial infarction | 10116 | - | myocardial infarction | heart | - | -
+human retina macular degeneration | 9606 | - | macular degeneration | retina | - | -
+mouse skin wound | 10090 | - | wound | skin | - | -
+zebrafish embryos exposed to PAHs | 7955 | - | pah | embryos | - | -
+fish livers near oil spill | 7898 | - | oil | liver | - | -
+mice nicotine withdrawal | 10090 | - | nicotine | - | - | -
+arabidopsis seeds germination cold | 3702 | - | cold | seeds | - | -

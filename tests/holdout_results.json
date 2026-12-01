@@ -1,0 +1,782 @@
+[
+ {
+  "group": "holdout",
+  "q": "zebrafish brains after methamphetamine",
+  "taxid": "7955",
+  "dt": "-",
+  "cond": "methamphetamine",
+  "tissue": "brain",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Danio rerio",
+   "d": "",
+   "c": "methamphetamine",
+   "t": "brain",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "rnaseq on mouse pancreas islets high glucose",
+  "taxid": "10090",
+  "dt": "rnaseq",
+  "cond": "glucose",
+  "tissue": "islets",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Mus musculus",
+   "d": "rnaseq",
+   "c": "islets high glucose",
+   "t": "pancreas",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "human kidney transplant rejection biopsies",
+  "taxid": "9606",
+  "dt": "-",
+  "cond": "rejection",
+  "tissue": "kidney",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Homo sapiens",
+   "d": "",
+   "c": "transplant rejection biopsies",
+   "t": "kidney",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "dros lifespan dietary restriction",
+  "taxid": "7227",
+  "dt": "-",
+  "cond": "dietary restriction",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Drosophila melanogaster",
+   "d": "",
+   "c": "lifespan dietary restriction",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "arabidopsis shade avoidance",
+  "taxid": "3702",
+  "dt": "-",
+  "cond": "shade",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Arabidopsis thaliana",
+   "d": "",
+   "c": "shade avoidance",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "worm intestine pathogen infection rna",
+  "taxid": "6239",
+  "dt": "rnaseq",
+  "cond": "infection",
+  "tissue": "intestine",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Caenorhabditis elegans",
+   "d": "rnaseq",
+   "c": "pathogen infection",
+   "t": "intestine",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "mous liver circadian time course",
+  "taxid": "10090",
+  "dt": "-",
+  "cond": "circadian",
+  "tissue": "liver",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Mus musculus",
+   "d": "",
+   "c": "circadian time course",
+   "t": "liver",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "human colon tumor vs normal adjacent tissue",
+  "taxid": "9606",
+  "dt": "-",
+  "cond": "tumor",
+  "tissue": "colon",
+  "gene": "-",
+  "control": "normal",
+  "F": {
+   "o": "Homo sapiens",
+   "d": "",
+   "c": "tumor",
+   "t": "colon",
+   "g": "",
+   "k": "normal adjacent tissue"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "yeast heat shock chip",
+  "taxid": "4932",
+  "dt": "chip",
+  "cond": "heat shock",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Saccharomyces cerevisiae",
+   "d": "chip",
+   "c": "heat shock",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "pigs fed antibiotics gut bacteria",
+  "taxid": "9823",
+  "dt": "-",
+  "cond": "antibiotic",
+  "tissue": "gut",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Sus scrofa",
+   "d": "",
+   "c": "antibiotics bacteria",
+   "t": "gut",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "rice blast fungus infection leaves",
+  "taxid": "4530",
+  "dt": "-",
+  "cond": "infection",
+  "tissue": "leaves",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Oryza sativa",
+   "d": "",
+   "c": "blast fungus infection",
+   "t": "leaves",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "single nucleus brain human schizophrenia",
+  "taxid": "9606",
+  "dt": "scrnaseq",
+  "cond": "schizophrenia",
+  "tissue": "brain",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Homo sapiens",
+   "d": "scrnaseq",
+   "c": "schizophrenia",
+   "t": "brain",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "mouse embryonic stem cells differentiation",
+  "taxid": "10090",
+  "dt": "-",
+  "cond": "differentiation",
+  "tissue": "stem cells",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Mus musculus",
+   "d": "",
+   "c": "embryonic differentiation",
+   "t": "stem cells",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "zebrafish lateral line hair cells neomycin",
+  "taxid": "7955",
+  "dt": "-",
+  "cond": "neomycin",
+  "tissue": "hair cells",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Danio rerio",
+   "d": "",
+   "c": "hair neomycin",
+   "t": "lateral line",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "celegans neurons cold shock",
+  "taxid": "6239",
+  "dt": "-",
+  "cond": "cold",
+  "tissue": "neurons",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Caenorhabditis elegans",
+   "d": "",
+   "c": "cold shock",
+   "t": "neurons",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "bovine muscle heat",
+  "taxid": "9913",
+  "dt": "-",
+  "cond": "heat",
+  "tissue": "muscle",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Bos taurus",
+   "d": "",
+   "c": "heat",
+   "t": "muscle",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "hamster sars-cov-2 lung",
+  "taxid": "10036",
+  "dt": "-",
+  "cond": "sars-cov-2",
+  "tissue": "lung",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Mesocricetus auratus",
+   "d": "",
+   "c": "sars cov 2",
+   "t": "lung",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "mice treated with tamoxifen liver",
+  "taxid": "10090",
+  "dt": "-",
+  "cond": "tamoxifen",
+  "tissue": "liver",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Mus musculus",
+   "d": "",
+   "c": "tamoxifen liver",
+   "t": "liver",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "wheat drought roots methylation",
+  "taxid": "4565",
+  "dt": "methyl",
+  "cond": "drought",
+  "tissue": "roots",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Triticum aestivum",
+   "d": "methyl",
+   "c": "drought",
+   "t": "roots",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "human pbmc vaccine response",
+  "taxid": "9606",
+  "dt": "-",
+  "cond": "vaccine",
+  "tissue": "pbmc",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Homo sapiens",
+   "d": "",
+   "c": "vaccine",
+   "t": "pbmc",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "fruitfly ovary starvation",
+  "taxid": "7227",
+  "dt": "-",
+  "cond": "starvation",
+  "tissue": "ovary",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Drosophila melanogaster",
+   "d": "",
+   "c": "starvation",
+   "t": "ovary",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "soybean flooding",
+  "taxid": "3847",
+  "dt": "-",
+  "cond": "flooding",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Glycine max",
+   "d": "",
+   "c": "flooding",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "e. coli biofilm antibiotics vs planktonic",
+  "taxid": "562",
+  "dt": "-",
+  "cond": "antibiotic",
+  "tissue": "-",
+  "gene": "-",
+  "control": "planktonic",
+  "F": {
+   "o": "Escherichia coli",
+   "d": "",
+   "c": "biofilm antibiotics",
+   "t": "",
+   "g": "",
+   "k": "planktonic"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "rat heart myocardial infarction",
+  "taxid": "10116",
+  "dt": "-",
+  "cond": "myocardial infarction",
+  "tissue": "heart",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Rattus norvegicus",
+   "d": "",
+   "c": "myocardial infarction",
+   "t": "heart",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "human retina macular degeneration",
+  "taxid": "9606",
+  "dt": "-",
+  "cond": "macular degeneration",
+  "tissue": "retina",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Homo sapiens",
+   "d": "",
+   "c": "macular degeneration",
+   "t": "retina",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "mouse skin wound",
+  "taxid": "10090",
+  "dt": "-",
+  "cond": "wound",
+  "tissue": "skin",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Mus musculus",
+   "d": "",
+   "c": "wound",
+   "t": "skin",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "zebrafish embryos exposed to PAHs",
+  "taxid": "7955",
+  "dt": "-",
+  "cond": "pah",
+  "tissue": "embryos",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Danio rerio",
+   "d": "",
+   "c": "pahs",
+   "t": "embryos",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "fish livers near oil spill",
+  "taxid": "7898",
+  "dt": "-",
+  "cond": "oil",
+  "tissue": "liver",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Actinopterygii",
+   "d": "",
+   "c": "near oil spill",
+   "t": "liver",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "mice nicotine withdrawal",
+  "taxid": "10090",
+  "dt": "-",
+  "cond": "nicotine",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Mus musculus",
+   "d": "",
+   "c": "nicotine withdrawal",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "holdout",
+  "q": "arabidopsis seeds germination cold",
+  "taxid": "3702",
+  "dt": "-",
+  "cond": "cold",
+  "tissue": "seeds",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Arabidopsis thaliana",
+   "d": "",
+   "c": "germination cold",
+   "t": "seeds",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ }
+]

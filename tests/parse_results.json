@@ -1,0 +1,2602 @@
+[
+ {
+  "group": "good",
+  "q": "What RNA-seq exists for HIF1A in liver of mouse under hypoxia compared to normoxia?",
+  "taxid": "10090",
+  "dt": "rnaseq",
+  "cond": "hypoxia",
+  "tissue": "liver",
+  "gene": "HIF1A",
+  "control": "normoxia",
+  "F": {
+   "o": "Mus musculus",
+   "d": "rnaseq",
+   "c": "hypoxia",
+   "t": "liver",
+   "g": "HIF1A",
+   "k": "normoxia"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "good",
+  "q": "What ChIP-seq exists for daf-16 in intestine of Caenorhabditis elegans under starvation compared to fed?",
+  "taxid": "6239",
+  "dt": "chip",
+  "cond": "starvation",
+  "tissue": "intestine",
+  "gene": "daf-16",
+  "control": "fed",
+  "F": {
+   "o": "Caenorhabditis elegans",
+   "d": "chip",
+   "c": "starvation",
+   "t": "intestine",
+   "g": "daf-16",
+   "k": "fed"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "good",
+  "q": "What single-cell RNA-seq exists in brain of zebrafish under heat stress compared to control?",
+  "taxid": "7955",
+  "dt": "scrnaseq",
+  "cond": "heat stress",
+  "tissue": "brain",
+  "gene": "-",
+  "control": "control",
+  "F": {
+   "o": "Danio rerio",
+   "d": "scrnaseq",
+   "c": "heat stress",
+   "t": "brain",
+   "g": "",
+   "k": "control"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "good",
+  "q": "What ATAC-seq exists in T cells of human under infection compared to healthy?",
+  "taxid": "9606",
+  "dt": "atac",
+  "cond": "infection",
+  "tissue": "t cells",
+  "gene": "-",
+  "control": "healthy",
+  "F": {
+   "o": "Homo sapiens",
+   "d": "atac",
+   "c": "infection",
+   "t": "t cells",
+   "g": "",
+   "k": "healthy"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "good",
+  "q": "What DNA methylation data exists in liver of rat under high fat diet compared to chow?",
+  "taxid": "10116",
+  "dt": "methyl",
+  "cond": "high fat diet",
+  "tissue": "liver",
+  "gene": "-",
+  "control": "chow",
+  "F": {
+   "o": "Rattus norvegicus",
+   "d": "methyl",
+   "c": "high fat diet",
+   "t": "liver",
+   "g": "",
+   "k": "chow"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "good",
+  "q": "What RNA-seq exists in roots of Arabidopsis thaliana under drought compared to well-watered?",
+  "taxid": "3702",
+  "dt": "rnaseq",
+  "cond": "drought",
+  "tissue": "roots",
+  "gene": "-",
+  "control": "well-watered",
+  "F": {
+   "o": "Arabidopsis thaliana",
+   "d": "rnaseq",
+   "c": "drought",
+   "t": "roots",
+   "g": "",
+   "k": "well-watered"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "good",
+  "q": "What proteomics exists in muscle of mouse under exercise compared to sedentary?",
+  "taxid": "10090",
+  "dt": "proteomics",
+  "cond": "exercise",
+  "tissue": "muscle",
+  "gene": "-",
+  "control": "sedentary",
+  "F": {
+   "o": "Mus musculus",
+   "d": "proteomics",
+   "c": "exercise",
+   "t": "muscle",
+   "g": "",
+   "k": "sedentary"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "good",
+  "q": "What WGS exists for Escherichia coli under antibiotic treatment compared to untreated?",
+  "taxid": "562",
+  "dt": "wgs",
+  "cond": "antibiotic",
+  "tissue": "-",
+  "gene": "-",
+  "control": "untreated",
+  "F": {
+   "o": "Escherichia coli",
+   "d": "wgs",
+   "c": "antibiotic",
+   "t": "",
+   "g": "",
+   "k": "untreated"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "good",
+  "q": "What miRNA-seq exists in heart of pig under ischemia compared to sham?",
+  "taxid": "9823",
+  "dt": "smallrna",
+  "cond": "ischemia",
+  "tissue": "heart",
+  "gene": "-",
+  "control": "sham",
+  "F": {
+   "o": "Sus scrofa",
+   "d": "smallrna",
+   "c": "ischemia",
+   "t": "heart",
+   "g": "",
+   "k": "sham"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "good",
+  "q": "What RNA-seq exists for TP53 in fibroblasts of human under radiation compared to control?",
+  "taxid": "9606",
+  "dt": "rnaseq",
+  "cond": "radiation",
+  "tissue": "fibroblasts",
+  "gene": "TP53",
+  "control": "control",
+  "F": {
+   "o": "Homo sapiens",
+   "d": "rnaseq",
+   "c": "radiation",
+   "t": "fibroblasts",
+   "g": "TP53",
+   "k": "control"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "middle",
+  "q": "RNA-seq of zebrafish exposed to cadmium versus control",
+  "taxid": "7955",
+  "dt": "rnaseq",
+  "cond": "cadmium",
+  "tissue": "-",
+  "gene": "-",
+  "control": "control",
+  "F": {
+   "o": "Danio rerio",
+   "d": "rnaseq",
+   "c": "cadmium",
+   "t": "",
+   "g": "",
+   "k": "control"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "middle",
+  "q": "Is there transcriptome data for Drosophila under cold stress?",
+  "taxid": "7227",
+  "dt": "rnaseq",
+  "cond": "cold",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Drosophila melanogaster",
+   "d": "rnaseq",
+   "c": "cold stress",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "middle",
+  "q": "single cell data mouse lung after influenza infection vs mock",
+  "taxid": "10090",
+  "dt": "scrnaseq",
+  "cond": "infection",
+  "tissue": "lung",
+  "gene": "-",
+  "control": "mock",
+  "F": {
+   "o": "Mus musculus",
+   "d": "scrnaseq",
+   "c": "influenza infection",
+   "t": "lung",
+   "g": "",
+   "k": "mock"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "middle",
+  "q": "methylation in arabidopsis leaves under salt stress",
+  "taxid": "3702",
+  "dt": "methyl",
+  "cond": "salt",
+  "tissue": "leaves",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Arabidopsis thaliana",
+   "d": "methyl",
+   "c": "salt stress",
+   "t": "leaves",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "middle",
+  "q": "yeast RNA-seq under oxidative stress with hydrogen peroxide compared to untreated",
+  "taxid": "4932",
+  "dt": "rnaseq",
+  "cond": "oxidative",
+  "tissue": "-",
+  "gene": "-",
+  "control": "untreated",
+  "F": {
+   "o": "Saccharomyces cerevisiae",
+   "d": "rnaseq",
+   "c": "hydrogen peroxide",
+   "t": "",
+   "g": "",
+   "k": "untreated"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "middle",
+  "q": "Any ChIP-seq on H3K27me3 in mouse embryos?",
+  "taxid": "10090",
+  "dt": "chip",
+  "cond": "-",
+  "tissue": "embryos",
+  "gene": "H3K27me3",
+  "control": "-",
+  "F": {
+   "o": "Mus musculus",
+   "d": "chip",
+   "c": "",
+   "t": "embryos",
+   "g": "H3K27me3",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "middle",
+  "q": "What data exist for C. elegans under anaerobic versus control?",
+  "taxid": "6239",
+  "dt": "-",
+  "cond": "anaerobic",
+  "tissue": "-",
+  "gene": "-",
+  "control": "control",
+  "F": {
+   "o": "Caenorhabditis elegans",
+   "d": "",
+   "c": "anaerobic",
+   "t": "",
+   "g": "",
+   "k": "control"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "middle",
+  "q": "proteomics of human plasma in diabetes patients vs healthy",
+  "taxid": "9606",
+  "dt": "proteomics",
+  "cond": "diabetes",
+  "tissue": "plasma",
+  "gene": "-",
+  "control": "healthy",
+  "F": {
+   "o": "Homo sapiens",
+   "d": "proteomics",
+   "c": "diabetes",
+   "t": "plasma",
+   "g": "",
+   "k": "healthy"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "middle",
+  "q": "rice RNA-seq under submergence",
+  "taxid": "4530",
+  "dt": "rnaseq",
+  "cond": "submergence",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Oryza sativa",
+   "d": "rnaseq",
+   "c": "submergence",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "middle",
+  "q": "maize leaf transcriptome during drought",
+  "taxid": "4577",
+  "dt": "rnaseq",
+  "cond": "drought",
+  "tissue": "leaf",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Zea mays",
+   "d": "rnaseq",
+   "c": "drought",
+   "t": "leaf",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "middle",
+  "q": "Mouse hippocampus RNA-seq after traumatic brain injury vs sham",
+  "taxid": "10090",
+  "dt": "rnaseq",
+  "cond": "traumatic brain injury",
+  "tissue": "hippocampus",
+  "gene": "-",
+  "control": "sham",
+  "F": {
+   "o": "Mus musculus",
+   "d": "rnaseq",
+   "c": "traumatic brain injury",
+   "t": "hippocampus",
+   "g": "",
+   "k": "sham"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "middle",
+  "q": "zebrafish larvae treated with bisphenol A vs vehicle",
+  "taxid": "7955",
+  "dt": "-",
+  "cond": "bisphenol a",
+  "tissue": "larvae",
+  "gene": "-",
+  "control": "vehicle",
+  "F": {
+   "o": "Danio rerio",
+   "d": "",
+   "c": "bisphenol a",
+   "t": "larvae",
+   "g": "",
+   "k": "vehicle"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "middle",
+  "q": "microbiome of mice fed high fat diet compared to chow",
+  "taxid": "10090",
+  "dt": "metagenome",
+  "cond": "high fat diet",
+  "tissue": "-",
+  "gene": "-",
+  "control": "chow",
+  "F": {
+   "o": "Mus musculus",
+   "d": "metagenome",
+   "c": "high fat diet",
+   "t": "",
+   "g": "",
+   "k": "chow"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "middle",
+  "q": "WGS of Pseudomonas aeruginosa isolates from cystic fibrosis patients",
+  "taxid": "287",
+  "dt": "wgs",
+  "cond": "cystic fibrosis",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Pseudomonas aeruginosa",
+   "d": "wgs",
+   "c": "cystic fibrosis patients",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "middle",
+  "q": "RNA-seq for daf-2 mutant worms vs wild type",
+  "taxid": "6239",
+  "dt": "rnaseq",
+  "cond": "mutant",
+  "tissue": "-",
+  "gene": "daf-2",
+  "control": "wild type",
+  "F": {
+   "o": "Caenorhabditis elegans",
+   "d": "rnaseq",
+   "c": "mutant",
+   "t": "",
+   "g": "daf-2",
+   "k": "wild type"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "middle",
+  "q": "human macrophages stimulated with LPS RNA-seq",
+  "taxid": "9606",
+  "dt": "rnaseq",
+  "cond": "lps",
+  "tissue": "macrophages",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Homo sapiens",
+   "d": "rnaseq",
+   "c": "lps",
+   "t": "macrophages",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "middle",
+  "q": "chicken embryos heat stress transcriptome",
+  "taxid": "9031",
+  "dt": "rnaseq",
+  "cond": "heat stress",
+  "tissue": "embryos",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Gallus gallus",
+   "d": "rnaseq",
+   "c": "heat stress",
+   "t": "embryos",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "middle",
+  "q": "ATAC-seq in human neurons from Alzheimer's patients",
+  "taxid": "9606",
+  "dt": "atac",
+  "cond": "alzheimer",
+  "tissue": "neurons",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Homo sapiens",
+   "d": "atac",
+   "c": "alzheimer's",
+   "t": "neurons",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "middle",
+  "q": "cow mammary gland RNA-seq during mastitis",
+  "taxid": "9913",
+  "dt": "rnaseq",
+  "cond": "mastitis",
+  "tissue": "mammary gland",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Bos taurus",
+   "d": "rnaseq",
+   "c": "mastitis",
+   "t": "mammary gland",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "middle",
+  "q": "What RNA-seq data is available for zebrafish in oil contaminated water?",
+  "taxid": "7955",
+  "dt": "rnaseq",
+  "cond": "oil",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Danio rerio",
+   "d": "rnaseq",
+   "c": "oil contaminated",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "what rna seq data available for zebra fish in oil contaminated water ?",
+  "taxid": "7955",
+  "dt": "rnaseq",
+  "cond": "oil",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Danio rerio",
+   "d": "rnaseq",
+   "c": "oil contaminated",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "rnaseq worms hypoxia",
+  "taxid": "6239",
+  "dt": "rnaseq",
+  "cond": "hypoxia",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Caenorhabditis elegans",
+   "d": "rnaseq",
+   "c": "hypoxia",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "zebrafsh heat shock data",
+  "taxid": "7955",
+  "dt": "-",
+  "cond": "heat shock",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Danio rerio",
+   "d": "",
+   "c": "heat shock",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "mouse liver",
+  "taxid": "10090",
+  "dt": "-",
+  "cond": "-",
+  "tissue": "liver",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Mus musculus",
+   "d": "",
+   "c": "",
+   "t": "liver",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "do we have anything on mice and alcohol",
+  "taxid": "10090",
+  "dt": "-",
+  "cond": "alcohol",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Mus musculus",
+   "d": "",
+   "c": "alcohol",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "celegans aging",
+  "taxid": "6239",
+  "dt": "-",
+  "cond": "aging",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Caenorhabditis elegans",
+   "d": "",
+   "c": "aging",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "drosphila starvation rna",
+  "taxid": "7227",
+  "dt": "rnaseq",
+  "cond": "starvation",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Drosophila melanogaster",
+   "d": "rnaseq",
+   "c": "starvation",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "humna lung cancer single cell",
+  "taxid": "9606",
+  "dt": "scrnaseq",
+  "cond": "cancer",
+  "tissue": "lung",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Homo sapiens",
+   "d": "scrnaseq",
+   "c": "cancer",
+   "t": "lung",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "arabidopsis drougth",
+  "taxid": "3702",
+  "dt": "-",
+  "cond": "drought",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Arabidopsis thaliana",
+   "d": "",
+   "c": "drought",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "fish exposed to microplastics",
+  "taxid": "-",
+  "dt": "-",
+  "cond": "microplastic",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Actinopterygii",
+   "d": "",
+   "c": "microplastics",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "rats on keto diet",
+  "taxid": "10116",
+  "dt": "-",
+  "cond": "keto",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Rattus norvegicus",
+   "d": "",
+   "c": "keto diet",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "hif1a knock out mouse heart",
+  "taxid": "10090",
+  "dt": "-",
+  "cond": "knockout",
+  "tissue": "heart",
+  "gene": "hif1a",
+  "control": "-",
+  "F": {
+   "o": "Mus musculus",
+   "d": "",
+   "c": "knock out",
+   "t": "heart",
+   "g": "hif1a",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "yeast glucose starvation",
+  "taxid": "4932",
+  "dt": "-",
+  "cond": "starvation",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Saccharomyces cerevisiae",
+   "d": "",
+   "c": "glucose starvation",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "e coli antibiotic resistance genomes",
+  "taxid": "562",
+  "dt": "wgs",
+  "cond": "antibiotic",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Escherichia coli",
+   "d": "wgs",
+   "c": "antibiotic resistance",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "pig gut microbiome antibiotics",
+  "taxid": "9823",
+  "dt": "metagenome",
+  "cond": "antibiotic",
+  "tissue": "gut",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Sus scrofa",
+   "d": "metagenome",
+   "c": "antibiotics",
+   "t": "gut",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "mice sleep deprivation brain",
+  "taxid": "10090",
+  "dt": "-",
+  "cond": "sleep deprivation",
+  "tissue": "brain",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Mus musculus",
+   "d": "",
+   "c": "sleep deprivation",
+   "t": "brain",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "human blood covid",
+  "taxid": "9606",
+  "dt": "-",
+  "cond": "covid",
+  "tissue": "blood",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Homo sapiens",
+   "d": "",
+   "c": "covid",
+   "t": "blood",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "worms on paraquat",
+  "taxid": "6239",
+  "dt": "-",
+  "cond": "paraquat",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Caenorhabditis elegans",
+   "d": "",
+   "c": "paraquat",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "zebrafish regeneration fin",
+  "taxid": "7955",
+  "dt": "-",
+  "cond": "regeneration",
+  "tissue": "fin",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Danio rerio",
+   "d": "",
+   "c": "regeneration",
+   "t": "fin",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "mouse retina light damage vs dark",
+  "taxid": "10090",
+  "dt": "-",
+  "cond": "light damage",
+  "tissue": "retina",
+  "gene": "-",
+  "control": "dark",
+  "F": {
+   "o": "Mus musculus",
+   "d": "",
+   "c": "light damage",
+   "t": "retina",
+   "g": "",
+   "k": "dark"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "rice salt",
+  "taxid": "4530",
+  "dt": "-",
+  "cond": "salt",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Oryza sativa",
+   "d": "",
+   "c": "salt",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "flies high sugar diet",
+  "taxid": "7227",
+  "dt": "-",
+  "cond": "high sugar",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Drosophila melanogaster",
+   "d": "",
+   "c": "high sugar diet",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "human t-cells exhaustion tumor",
+  "taxid": "9606",
+  "dt": "-",
+  "cond": "tumor",
+  "tissue": "t-cells",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Homo sapiens",
+   "d": "",
+   "c": "exhaustion tumor",
+   "t": "t cells",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "mouse obesity adipose tissue rnaseq",
+  "taxid": "10090",
+  "dt": "rnaseq",
+  "cond": "obesity",
+  "tissue": "adipose",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Mus musculus",
+   "d": "rnaseq",
+   "c": "obesity",
+   "t": "adipose",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "c. elegans dauer",
+  "taxid": "6239",
+  "dt": "-",
+  "cond": "dauer",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Caenorhabditis elegans",
+   "d": "",
+   "c": "dauer",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "worms vs bacteria pathogen PA14 infection",
+  "taxid": "6239",
+  "dt": "-",
+  "cond": "infection",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Caenorhabditis elegans",
+   "d": "",
+   "c": "",
+   "t": "",
+   "g": "PA14",
+   "k": "bacteria pathogen PA14 infection"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": false,
+   "tissue": true,
+   "gene": false,
+   "control": false
+  }
+ },
+ {
+  "group": "bad",
+  "q": "zebra fish embryo ethanol",
+  "taxid": "7955",
+  "dt": "-",
+  "cond": "ethanol",
+  "tissue": "embryo",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Danio rerio",
+   "d": "",
+   "c": "ethanol",
+   "t": "embryo",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "mouse stroke",
+  "taxid": "10090",
+  "dt": "-",
+  "cond": "stroke",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Mus musculus",
+   "d": "",
+   "c": "stroke",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "Mus musculus depresion model chronic stress",
+  "taxid": "10090",
+  "dt": "-",
+  "cond": "chronic stress",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Mus musculus",
+   "d": "",
+   "c": "depresion chronic stress",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "human liver NAFLD",
+  "taxid": "9606",
+  "dt": "-",
+  "cond": "nafld",
+  "tissue": "liver",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Homo sapiens",
+   "d": "",
+   "c": "nafld",
+   "t": "liver",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "data on worms living longer",
+  "taxid": "6239",
+  "dt": "-",
+  "cond": "lifespan",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Caenorhabditis elegans",
+   "d": "",
+   "c": "living longer",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "neurons dying in parkinsons mouse",
+  "taxid": "10090",
+  "dt": "-",
+  "cond": "parkinson",
+  "tissue": "neurons",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Mus musculus",
+   "d": "",
+   "c": "parkinsons",
+   "t": "neurons",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "tomato fruit ripening",
+  "taxid": "4081",
+  "dt": "-",
+  "cond": "ripening",
+  "tissue": "fruit",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Solanum lycopersicum",
+   "d": "",
+   "c": "ripening",
+   "t": "fruit",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "pseudomonas biofilm",
+  "taxid": "287",
+  "dt": "-",
+  "cond": "biofilm",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Pseudomonas aeruginosa",
+   "d": "",
+   "c": "biofilm",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "mosquito blood meal",
+  "taxid": "7157",
+  "dt": "-",
+  "cond": "blood meal",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Culicidae",
+   "d": "",
+   "c": "blood meal",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "honey bee pesticide",
+  "taxid": "7460",
+  "dt": "-",
+  "cond": "pesticide",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Apis mellifera",
+   "d": "",
+   "c": "pesticide",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "salmon sea lice infection",
+  "taxid": "8030",
+  "dt": "-",
+  "cond": "infection",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Salmo salar",
+   "d": "",
+   "c": "sea lice infection",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "oysters ocean acidification",
+  "taxid": "-",
+  "dt": "-",
+  "cond": "acidification",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Crassostrea gigas",
+   "d": "",
+   "c": "ocean acidification",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "corals heat bleaching",
+  "taxid": "-",
+  "dt": "-",
+  "cond": "heat",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Anthozoa",
+   "d": "",
+   "c": "heat bleaching",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "any data",
+  "taxid": "-",
+  "dt": "-",
+  "cond": "-",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "",
+   "c": "",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "hypoxia",
+  "taxid": "-",
+  "dt": "-",
+  "cond": "hypoxia",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "",
+   "c": "hypoxia",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "RNAseq",
+  "taxid": "-",
+  "dt": "rnaseq",
+  "cond": "-",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "rnaseq",
+   "c": "",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "I want to study how fish react to oil spills, has anyone sequenced that?",
+  "taxid": "-",
+  "dt": "-",
+  "cond": "oil",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Actinopterygii",
+   "d": "",
+   "c": "oil spills",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "did someone already do rna-seq on c elegans under low oxygen",
+  "taxid": "6239",
+  "dt": "rnaseq",
+  "cond": "low oxygen",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Caenorhabditis elegans",
+   "d": "rnaseq",
+   "c": "low oxygen",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "mice + cocaine + brain",
+  "taxid": "10090",
+  "dt": "-",
+  "cond": "cocaine",
+  "tissue": "brain",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Mus musculus",
+   "d": "",
+   "c": "cocaine",
+   "t": "brain",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "arabidopsis root hair phosphate starvation",
+  "taxid": "3702",
+  "dt": "-",
+  "cond": "phosphate starvation",
+  "tissue": "root",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Arabidopsis thaliana",
+   "d": "",
+   "c": "phosphate starvation",
+   "t": "root hair",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "mouse kidney after sepsis vs sham",
+  "taxid": "10090",
+  "dt": "-",
+  "cond": "sepsis",
+  "tissue": "kidney",
+  "gene": "-",
+  "control": "sham",
+  "F": {
+   "o": "Mus musculus",
+   "d": "",
+   "c": "sepsis",
+   "t": "kidney",
+   "g": "",
+   "k": "sham"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "zebrafish hearts regenerating after cryoinjury",
+  "taxid": "7955",
+  "dt": "-",
+  "cond": "cryoinjury",
+  "tissue": "hearts",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Danio rerio",
+   "d": "",
+   "c": "regenerating cryoinjury",
+   "t": "heart",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "human ipsc derived cardiomyocytes doxorubicin",
+  "taxid": "9606",
+  "dt": "-",
+  "cond": "doxorubicin",
+  "tissue": "cardiomyocytes",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Homo sapiens",
+   "d": "",
+   "c": "ipsc doxorubicin",
+   "t": "cardiomyocytes",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "fly wing disc irradiated",
+  "taxid": "7227",
+  "dt": "-",
+  "cond": "irradiated",
+  "tissue": "wing disc",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Drosophila melanogaster",
+   "d": "",
+   "c": "irradiated",
+   "t": "wing disc",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "yeast ethanol tolerance",
+  "taxid": "4932",
+  "dt": "-",
+  "cond": "ethanol",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Saccharomyces cerevisiae",
+   "d": "",
+   "c": "ethanol tolerance",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "E.coli heat",
+  "taxid": "562",
+  "dt": "-",
+  "cond": "heat",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Escherichia coli",
+   "d": "",
+   "c": "heat",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "mice germ free vs conventional",
+  "taxid": "10090",
+  "dt": "-",
+  "cond": "germ free",
+  "tissue": "-",
+  "gene": "-",
+  "control": "conventional",
+  "F": {
+   "o": "Mus musculus",
+   "d": "",
+   "c": "germ free",
+   "t": "",
+   "g": "",
+   "k": "conventional"
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "worms RNAi of hsf-1 heat",
+  "taxid": "6239",
+  "dt": "-",
+  "cond": "rnai",
+  "tissue": "-",
+  "gene": "hsf-1",
+  "control": "-",
+  "F": {
+   "o": "Caenorhabditis elegans",
+   "d": "",
+   "c": "rnai heat",
+   "t": "",
+   "g": "hsf-1",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "Danio rerio liver arsenic",
+  "taxid": "7955",
+  "dt": "-",
+  "cond": "arsenic",
+  "tissue": "liver",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Danio rerio",
+   "d": "",
+   "c": "arsenic",
+   "t": "liver",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "mouse lung fibrosis bleomycin",
+  "taxid": "10090",
+  "dt": "-",
+  "cond": "bleomycin",
+  "tissue": "lung",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Mus musculus",
+   "d": "",
+   "c": "fibrosis bleomycin",
+   "t": "lung",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "human brain aging methylation",
+  "taxid": "9606",
+  "dt": "methyl",
+  "cond": "aging",
+  "tissue": "brain",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Homo sapiens",
+   "d": "methyl",
+   "c": "aging",
+   "t": "brain",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "maize nitrogen deficiency",
+  "taxid": "4577",
+  "dt": "-",
+  "cond": "nitrogen deficiency",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Zea mays",
+   "d": "",
+   "c": "nitrogen deficiency",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "rats spinal cord injury",
+  "taxid": "10116",
+  "dt": "-",
+  "cond": "spinal cord injury",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Rattus norvegicus",
+   "d": "",
+   "c": "spinal cord injury",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "chickens salmonella",
+  "taxid": "9031",
+  "dt": "-",
+  "cond": "salmonella",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Gallus gallus",
+   "d": "",
+   "c": "salmonella",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "cattle heat stress milk",
+  "taxid": "9913",
+  "dt": "-",
+  "cond": "heat stress",
+  "tissue": "milk",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Bos taurus",
+   "d": "",
+   "c": "heat stress",
+   "t": "milk",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "human skin UV",
+  "taxid": "9606",
+  "dt": "-",
+  "cond": "uv",
+  "tissue": "skin",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Homo sapiens",
+   "d": "",
+   "c": "uv",
+   "t": "skin",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "Xenopus tail regeneration",
+  "taxid": "8355",
+  "dt": "-",
+  "cond": "regeneration",
+  "tissue": "tail",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Xenopus laevis",
+   "d": "",
+   "c": "regeneration",
+   "t": "tail",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "mouse microglia LPS single-cell",
+  "taxid": "10090",
+  "dt": "scrnaseq",
+  "cond": "lps",
+  "tissue": "microglia",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Mus musculus",
+   "d": "scrnaseq",
+   "c": "lps",
+   "t": "microglia",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "arabidopsis flg22",
+  "taxid": "3702",
+  "dt": "-",
+  "cond": "flg22",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Arabidopsis thaliana",
+   "d": "",
+   "c": "",
+   "t": "",
+   "g": "flg22",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": false,
+   "tissue": true,
+   "gene": false,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "worms cold tolerance",
+  "taxid": "6239",
+  "dt": "-",
+  "cond": "cold",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Caenorhabditis elegans",
+   "d": "",
+   "c": "cold tolerance",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "zebrafish hypoxia gills",
+  "taxid": "7955",
+  "dt": "-",
+  "cond": "hypoxia",
+  "tissue": "gills",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Danio rerio",
+   "d": "",
+   "c": "hypoxia",
+   "t": "gills",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "mouse testis heat",
+  "taxid": "10090",
+  "dt": "-",
+  "cond": "heat",
+  "tissue": "testis",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Mus musculus",
+   "d": "",
+   "c": "heat",
+   "t": "testis",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "human placenta preeclampsia",
+  "taxid": "9606",
+  "dt": "-",
+  "cond": "preeclampsia",
+  "tissue": "placenta",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Homo sapiens",
+   "d": "",
+   "c": "preeclampsia",
+   "t": "placenta",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "bad",
+  "q": "fly brain sleep",
+  "taxid": "7227",
+  "dt": "-",
+  "cond": "sleep",
+  "tissue": "brain",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "Drosophila melanogaster",
+   "d": "",
+   "c": "sleep",
+   "t": "brain",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ }
+]
