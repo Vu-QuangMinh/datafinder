@@ -1,0 +1,439 @@
+// Data finder v1: reads a biology question, then searches Europe PMC (papers),
+// ENA (sequencing runs) and PRIDE (proteomics) straight from the browser.
+// No server, no AI, no keys.
+{
+const V = window.VOCAB;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const uniq = a => [...new Set(a.map(x => String(x).trim().toLowerCase()).filter(Boolean))];
+const EBI = "https://www.ebi.ac.uk";
+const ENA_FIELDS = "run_accession,study_accession,study_title,experiment_title,sample_title,sample_description,library_strategy,library_source,library_layout,instrument_model,read_count,fastq_ftp,fastq_bytes,tissue_type,cell_type,dev_stage,strain,first_public,scientific_name";
+const TIERS = [["very", "Very similar"], ["somewhat", "Somewhat close"], ["not", "Not similar"]];
+const SCORED = ["dataType", "gene", "tissue", "condition", "control"];
+const LABEL = { dataType: "data type", gene: "gene", tissue: "tissue", condition: "condition", control: "control", organism: "organism" };
+
+const state = { fields: null, papers: null, data: null, tab: "papers", ptier: "very", dtier: "very", demo: false, question: "" };
+
+/* ---------- reading the question ---------- */
+function lev(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+const norm = s => " " + s.toLowerCase().replace(/[?!,;:()"]/g, " ").replace(/\.\s*$/, "").replace(/\s+/g, " ").trim() + " ";
+
+// exact phrase, or a close spelling for single words of 6+ letters
+function findPhrase(text, phrase) {
+  const t = norm(text), p = phrase.toLowerCase();
+  if (t.includes(" " + p + " ")) return p;
+  if (!p.includes(" ") && p.length >= 6) {
+    for (const tok of t.split(" ")) {
+      if (tok.length < 4 || Math.abs(tok.length - p.length) > 2) continue;
+      if (lev(tok, p) <= (p.length >= 8 ? 2 : 1)) return tok;
+    }
+  }
+  return null;
+}
+function bestMatch(text, groups) {
+  let best = null;
+  for (const g of groups) for (const term of g) {
+    const m = findPhrase(text, term);
+    if (!m) continue;
+    const rank = (m === term.toLowerCase() ? 1000 : 0) + term.length; // exact spellings beat close ones
+    if (!best || rank > best.rank) best = { group: g, term, rank };
+  }
+  return best;
+}
+function splitComparison(q) {
+  const m = q.split(/\b(?:versus|vs\.?|compared\s+(?:to|with)|relative\s+to|against|rather\s+than)\b/i);
+  return [m[0] || "", m.slice(1).join(" ")];
+}
+const clean = s => (s || "").replace(/[?.!]+$/g, "").replace(/\b(the|a|an|conditions?|treatment|samples?)\b/gi, " ").replace(/\s+/g, " ").trim();
+
+function parseQuestion(q) {
+  const F = { dataType: "", gene: "", tissue: "", organism: "", condition: "", control: "", syn: {} };
+  const [main, ctrl] = splitComparison(q);
+
+  const org = bestMatch(q, V.organisms.map(o => [o.name.toLowerCase(), ...o.syn]));
+  if (org) F.organism = V.organisms.find(o => o.name.toLowerCase() === org.group[0]).name;
+  else { const m = q.match(/\b([A-Z][a-z]+\.?\s[a-z]{3,})\b/); if (m) F.organism = m[1]; }
+
+  const dt = bestMatch(q, V.dataTypes.map(d => [d.label.toLowerCase(), ...d.syn]));
+  if (dt) F.dataType = V.dataTypes.find(d => d.label.toLowerCase() === dt.group[0]).key;
+
+  const cond = bestMatch(main, V.conditions);
+  if (cond) { F.condition = cond.term; F.syn.condition = cond.group; }
+  else { const m = main.match(/\bunder\s+(.+?)(?:\s+\b(?:in|of|for)\b\s|$)/i); if (m) F.condition = clean(m[1]); }
+
+  const tis = bestMatch(main, V.tissues);
+  if (tis) { F.tissue = tis.term; F.syn.tissue = tis.group; }
+  else {
+    const m = main.match(/\bin\s+(?:the\s+)?([a-z][a-z \-]{2,30}?)\s+(?:of|from|under)\b/i);
+    if (m && !bestMatch(m[1], V.organisms.map(o => [o.name.toLowerCase(), ...o.syn]))) F.tissue = clean(m[1]);
+  }
+
+  const notGene = w => V.notGenes.includes(w.toUpperCase()) || V.dataTypes.some(d => d.syn.includes(w.toLowerCase()))
+    || V.organisms.some(o => o.syn.includes(w.toLowerCase()));
+  const geneLike = w => /^[a-z]{2,5}-\d+[a-z]?$/i.test(w) || (/^[A-Za-z][A-Za-z0-9]{1,9}$/.test(w) && /\d/.test(w)) || /^[A-Z][A-Z0-9]{2,9}$/.test(w);
+  const forM = main.match(/\bfor\s+(?:the\s+)?(?:gene\s+)?([A-Za-z0-9\-]+)/);
+  if (forM && geneLike(forM[1]) && !notGene(forM[1])) F.gene = forM[1];
+  else for (const w of q.split(/[\s,?()]+/)) if (w && geneLike(w) && !notGene(w) && !/^\d/.test(w) && !findPhrase(F.organism, w)) { F.gene = w; break; }
+
+  if (ctrl.trim()) {
+    const c = bestMatch(ctrl, [V.controls, ...Object.values(V.controlFor)]);
+    F.control = c ? c.term : clean(ctrl);
+  }
+  return F;
+}
+
+function controlSyn(F) {
+  if (!F.control) return [];
+  const base = V.controls.some(c => c === F.control.toLowerCase()) ? ["control", "wild type", "wild-type", "untreated", "mock"] : [];
+  const g = V.conditions.find(g => g.includes((F.condition || "").toLowerCase()));
+  return uniq([...base, ...(g && V.controlFor[g[0]] || [])]);
+}
+
+// adds ontology synonyms from EBI's Ontology Lookup Service (EFO, UBERON, CL, MONDO)
+async function olsSynonyms(term) {
+  try {
+    const u = `${EBI}/ols4/api/search?q=${encodeURIComponent(term)}&ontology=efo,uberon,cl,mondo&rows=5&fieldList=label,synonym`;
+    const j = await (await fetch(u)).json();
+    const t = term.toLowerCase(), out = [];
+    for (const d of j.response.docs) {
+      const names = [d.label, ...(d.synonym || [])].map(s => String(s).toLowerCase());
+      if (names.includes(t)) out.push(...names);
+    }
+    return uniq(out).filter(s => s.length < 35 && !/[,(]/.test(s) && s !== t).slice(0, 6);
+  } catch { return []; }
+}
+
+/* ---------- field boxes ---------- */
+const FIELD_ORDER = ["organism", "dataType", "condition", "control", "tissue", "gene"];
+function renderFields(F) {
+  state.fields = F;
+  const dtOpts = `<option value="">Any data type</option>` + V.dataTypes.filter(d => d.key !== "other").map(d => `<option value="${d.key}"${F.dataType === d.key ? " selected" : ""}>${esc(d.label)}</option>`).join("");
+  const box = (k, input, hint) => `<div class="field${k === "organism" ? " req" : ""}"><label for="f-${k}">${esc(LABEL[k][0].toUpperCase() + LABEL[k].slice(1))}${k === "organism" ? " <span>required</span>" : ""}</label>${input}${hint || ""}</div>`;
+  const syn = k => `<input class="syn" id="s-${k}" value="${esc((F.syn[k] || []).filter(s => s !== String(F[k]).toLowerCase()).join(", "))}" placeholder="also search for… (comma separated)" aria-label="${LABEL[k]} synonyms">`;
+  $("#fields").innerHTML = FIELD_ORDER.map(k => {
+    if (k === "dataType") return box(k, `<select id="f-dataType">${dtOpts}</select>`, `<p class="hint">Leave on “Any” to see every kind.</p>`);
+    if (k === "organism") return box(k, `<input id="f-organism" list="orgs" value="${esc(F.organism)}" placeholder="e.g. Caenorhabditis elegans" autocomplete="off">`, `<p class="hint" id="taxhint">${F.organism ? "" : "Start typing a species name."}</p>`);
+    return box(k, `<input id="f-${k}" value="${esc(F[k])}" placeholder="${{ condition: "e.g. hypoxia", control: "e.g. control", tissue: "e.g. liver (optional)", gene: "e.g. hif-1 (optional)" }[k]}">`, syn(k));
+  }).join("");
+  $("#fieldsWrap").hidden = false;
+  for (const el of document.querySelectorAll("#fields input, #fields select")) el.addEventListener("input", sentence);
+  $("#f-organism").addEventListener("input", orgSuggest);
+  sentence();
+}
+function readFields() {
+  const F = { syn: {} };
+  for (const k of FIELD_ORDER) F[k] = ($("#f-" + k)?.value || "").trim();
+  for (const k of ["condition", "control", "tissue", "gene"]) F.syn[k] = uniq(($("#s-" + k)?.value || "").split(","));
+  return F;
+}
+function sentence() {
+  const F = readFields(), dt = V.dataTypes.find(d => d.key === F.dataType);
+  const b = (v, ph) => v ? `<b>${esc(v)}</b>` : `<i>${ph}</i>`;
+  $("#sentence").innerHTML = `What ${b(dt ? dt.label : "", "any")} data exists for ${b(F.gene, "any gene")} in ${b(F.tissue, "any tissue")} of ${b(F.organism, "[organism]")} under ${b(F.condition, "any condition")} compared to ${b(F.control, "anything")}?`;
+}
+let sugTimer;
+function orgSuggest(e) {
+  clearTimeout(sugTimer);
+  const v = e.target.value.trim();
+  if (v.length < 3) return;
+  sugTimer = setTimeout(async () => {
+    try {
+      const j = await (await fetch(`${EBI}/ena/taxonomy/rest/suggest-for-search/${encodeURIComponent(v)}?limit=8`)).json();
+      $("#orgs").innerHTML = j.map(t => `<option value="${esc(t.scientificName)}">${esc(t.commonName || "")}</option>`).join("");
+    } catch {}
+  }, 300);
+}
+async function resolveOrganism(name) {
+  const t = name.toLowerCase();
+  const local = V.organisms.find(o => o.name.toLowerCase() === t || o.syn.includes(t));
+  if (local) return { name: local.name, taxid: local.taxid, common: local.syn };
+  const tries = [`${EBI}/ena/taxonomy/rest/any-name/${encodeURIComponent(name)}`, `${EBI}/ena/taxonomy/rest/suggest-for-search/${encodeURIComponent(name)}?limit=1`];
+  for (const u of tries) {
+    try { const j = await (await fetch(u)).json(); if (j[0]) return { name: j[0].scientificName, taxid: +j[0].taxId, common: j[0].commonName ? [j[0].commonName] : [] }; } catch {}
+  }
+  return null;
+}
+
+/* ---------- scoring ---------- */
+function termsFor(F, k) {
+  if (k === "dataType") { const d = V.dataTypes.find(d => d.key === F.dataType); return d ? uniq([d.label, ...d.syn]) : []; }
+  return uniq([F[k], ...(F.syn[k] || [])]);
+}
+function hasTerm(text, terms) {
+  return terms.some(t => {
+    const s = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`(^|[^a-z0-9])${s}${t.length < 5 ? "($|[^a-z0-9])" : ""}`).test(text);
+  });
+}
+function score(F, text, dtMatch) {
+  const t = text.toLowerCase(), hit = {}, used = SCORED.filter(k => F[k]);
+  for (const k of used) hit[k] = k === "dataType" && dtMatch !== undefined ? dtMatch : hasTerm(t, termsFor(F, k));
+  const n = used.filter(k => hit[k]).length, r = used.length ? n / used.length : 1;
+  return { hit, tier: r === 1 ? "very" : r >= 0.5 ? "somewhat" : "not" };
+}
+const chips = (F, s) => SCORED.filter(k => F[k]).map(k => `<span class="chip ${s.hit[k] ? "yes" : "no"}">${s.hit[k] ? "✓" : "✗"} ${LABEL[k]}</span>`).join("");
+
+/* ---------- papers (Europe PMC) ---------- */
+const q = t => `"${t.replace(/"/g, "")}"`;
+function orgTerms(F) {
+  const [g, sp] = F.organismName.split(" ");
+  const generic = ["patient", "patients", "people", "worm", "worms", "fly", "flies", "frog", "corn"];
+  return uniq([F.organismName, sp ? `${g[0]}. ${sp}` : "", ...F.organismCommon.filter(c => !generic.includes(c)).slice(0, 3)]);
+}
+function paperQuery(F) {
+  const kw = uniq([...termsFor(F, "condition"), ...termsFor(F, "tissue"), ...termsFor(F, "gene"), ...termsFor(F, "dataType").slice(0, 5)]).slice(0, 30);
+  return `(${orgTerms(F).map(q).join(" OR ")})` + (kw.length ? ` AND (${kw.map(q).join(" OR ")})` : "");
+}
+async function fetchPapers(F) {
+  const query = paperQuery(F);
+  const u = `${EBI}/europepmc/webservices/rest/search?format=json&resultType=core&pageSize=100&query=${encodeURIComponent(query)}`;
+  const j = await (await fetch(u)).json();
+  return { total: j.hitCount, query, results: j.resultList.result };
+}
+const strip = s => s ? new DOMParser().parseFromString(s, "text/html").body.textContent : "";
+function processPapers(F, raw) {
+  const items = raw.results.map(p => {
+    const ft = p.fullTextUrlList?.fullTextUrl || [];
+    const free = p.isOpenAccess === "Y" || ft.some(f => f.availabilityCode === "OA" || f.availabilityCode === "F");
+    const it = {
+      title: strip(p.title), abstract: strip(p.abstractText), authors: p.authorString || "", year: p.pubYear || "",
+      journal: p.journalInfo?.journal?.title || p.bookOrReportDetails?.publisher || (p.source === "PPR" ? "Preprint" : ""),
+      doi: p.doi || "", pmcid: p.pmcid || "", oa: p.isOpenAccess === "Y", free,
+      hasData: p.hasTMAccessionNumbers === "Y" || p.hasData === "Y",
+      link: `https://europepmc.org/article/${p.source}/${p.id}`
+    };
+    it.s = score(F, `${it.title} ${it.abstract} ${(p.keywordList?.keyword || []).join(" ")}`);
+    return it;
+  });
+  return { total: raw.total, query: raw.query, open: items.filter(i => i.free), closed: items.filter(i => !i.free) };
+}
+
+/* ---------- data (ENA + PRIDE) ---------- */
+function classify(r) {
+  const src = (r.library_source || "").toUpperCase(), st = r.library_strategy || "";
+  if (src.includes("SINGLE CELL")) return "scrnaseq";
+  if (src.includes("METAGENOMIC") || st === "AMPLICON") return "metagenome";
+  const d = V.dataTypes.find(d => d.strategies.includes(st) && !d.source);
+  return d ? d.key : "other";
+}
+const enaSafe = t => t.toLowerCase().replace(/[^a-z0-9 \-]/g, "").trim();
+function enaQuery(F) {
+  const kw = uniq([...termsFor(F, "condition"), ...termsFor(F, "tissue"), ...termsFor(F, "gene")].map(enaSafe)).filter(t => t.length >= 3).slice(0, 14);
+  const dt = V.dataTypes.find(d => d.key === F.dataType);
+  let query = `tax_tree(${F.taxid})`;
+  if (kw.length) query += ` AND (${kw.flatMap(t => ["study_title", "experiment_title", "sample_title", "sample_description"].map(f => `${f}="*${t}*"`)).join(" OR ")})`;
+  else if (dt && dt.strategies.length) query += ` AND (${dt.strategies.map(s => `library_strategy="${s}"`).join(" OR ")})`;
+  return query;
+}
+async function fetchRuns(F) {
+  const query = enaQuery(F);
+  const body = p => new URLSearchParams({ result: "read_run", query, ...p });
+  const [cnt, runs] = await Promise.all([
+    fetch(`${EBI}/ena/portal/api/count`, { method: "POST", body: body({ format: "json" }) }).then(r => r.json()).catch(() => null),
+    fetch(`${EBI}/ena/portal/api/search`, { method: "POST", body: body({ fields: ENA_FIELDS, limit: "2000", format: "json" }) }).then(r => r.ok ? r.json() : [])
+  ]);
+  return { query, total: cnt ? +(cnt.count ?? cnt[0]?.count ?? runs.length) : runs.length, runs };
+}
+async function fetchPride(F) {
+  if (F.dataType && F.dataType !== "proteomics") return [];
+  const kw = termsFor(F, "condition")[0] || termsFor(F, "tissue")[0] || termsFor(F, "gene")[0] || F.organismName;
+  try {
+    const j = await (await fetch(`${EBI}/pride/ws/archive/v2/search/projects?keyword=${encodeURIComponent(kw)}&pageSize=100`)).json();
+    return (Array.isArray(j) ? j : []).filter(p => JSON.stringify(p).toLowerCase().includes(F.organismName.toLowerCase()))
+      .map(p => ({ accession: p.accession, title: p.title, description: p.projectDescription || "", date: p.publicationDate || "" }));
+  } catch { return []; }
+}
+function processData(F, raw) {
+  const groups = new Map();
+  for (const r of raw.runs) {
+    const dk = classify(r), key = r.study_accession + "|" + dk;
+    if (!groups.has(key)) groups.set(key, { study: r.study_accession, title: r.study_title, dk, runs: [], text: r.study_title || "" });
+    const g = groups.get(key);
+    g.runs.push(r);
+    g.text += ` ${r.experiment_title} ${r.sample_title} ${r.sample_description} ${r.tissue_type} ${r.cell_type} ${r.dev_stage} ${r.strain}`;
+  }
+  for (const p of raw.pride || []) groups.set(p.accession, { study: p.accession, title: p.title, dk: "proteomics", runs: [], pride: true, text: `${p.title} ${p.description}` });
+  const list = [...groups.values()];
+  for (const g of list) g.s = score(F, g.text, F.dataType ? g.dk === F.dataType : undefined);
+  return { total: raw.total, query: raw.query, groups: list, prideCount: (raw.pride || []).length };
+}
+
+/* ---------- search ---------- */
+async function search() {
+  const F = readFields();
+  if (!F.organism) { $("#f-organism").focus(); $("#taxhint").textContent = "Please choose an organism first."; return; }
+  setStatus("Looking up the organism…");
+  let org = null;
+  try { org = await resolveOrganism(F.organism); } catch {}
+  if (!org) {
+    if (window.SNAPSHOT) return showSnapshot(true);
+    setStatus(""); $("#taxhint").textContent = "Couldn't find that organism in the NCBI/ENA taxonomy. Check the spelling."; return;
+  }
+  Object.assign(F, { organismName: org.name, organismCommon: org.common || [], taxid: org.taxid });
+  $("#taxhint").textContent = `NCBI Taxonomy ${org.taxid}: ${org.name} (includes strains and subspecies)`;
+  setStatus("Searching Europe PMC, ENA and PRIDE…");
+  try {
+    const [p, d, pr] = await Promise.all([fetchPapers(F), fetchRuns(F), fetchPride(F)]);
+    state.fields = F; state.demo = false;
+    state.papers = processPapers(F, p);
+    state.data = processData(F, { ...d, pride: pr });
+    setStatus("");
+    renderResults();
+  } catch (e) {
+    if (window.SNAPSHOT) return showSnapshot(true);
+    setStatus("A database didn't answer. Please try again in a minute.", true);
+  }
+}
+function setStatus(t, err) { const s = $("#status"); s.textContent = t; s.className = err ? "status err" : "status"; s.hidden = !t; }
+
+async function readQuestion() {
+  const text = $("#question").value.trim();
+  if (!text) return;
+  state.question = text;
+  const F = parseQuestion(text);
+  if (F.control) F.syn.control = controlSyn(F);
+  renderFields(F);
+  // widen condition and tissue with ontology synonyms
+  for (const k of ["condition", "tissue"]) {
+    if (!F[k]) continue;
+    const extra = await olsSynonyms(F[k]);
+    const box = $("#s-" + k);
+    if (box && extra.length) box.value = uniq([...box.value.split(","), ...extra]).filter(s => s !== F[k].toLowerCase()).join(", ");
+  }
+}
+
+/* ---------- results ---------- */
+const fmtN = n => (+n || 0).toLocaleString("en-US");
+const fmtB = b => { b = +b || 0; return b > 1e9 ? (b / 1e9).toFixed(1) + " GB" : b > 1e6 ? (b / 1e6).toFixed(0) + " MB" : b ? (b / 1e3).toFixed(0) + " KB" : ""; };
+const fastqs = r => (r.fastq_ftp || "").split(";").filter(Boolean).map(u => "https://" + u);
+const runBytes = r => (r.fastq_bytes || "").split(";").reduce((a, b) => a + (+b || 0), 0);
+
+function renderResults() {
+  const P = state.papers, D = state.data, F = state.fields;
+  const pc = t => P.open.filter(i => i.s.tier === t).length;
+  const dc = t => D.groups.filter(g => g.s.tier === t).length;
+  $("#results").hidden = false;
+  $("#tabs").innerHTML = `
+    <button role="tab" data-tab="papers" aria-selected="${state.tab === "papers"}">Papers <span>${fmtN(P.open.length + P.closed.length)}</span></button>
+    <button role="tab" data-tab="data" aria-selected="${state.tab === "data"}">Data <span>${fmtN(D.groups.length)} studies</span></button>`;
+  const sub = state.tab === "papers"
+    ? [...TIERS.map(([k, l]) => [k, l, pc(k)]), ["closed", "Closed access", P.closed.length]]
+    : TIERS.map(([k, l]) => [k, l, dc(k)]);
+  const cur = state.tab === "papers" ? "ptier" : "dtier";
+  $("#subtabs").innerHTML = sub.map(([k, l, n]) => `<button data-tier="${k}" aria-pressed="${state[cur] === k}">${l} <span>${n}</span></button>`).join("");
+  $("#panel").innerHTML = state.tab === "papers" ? papersHTML(P, F) : dataHTML(D, F);
+}
+
+function papersHTML(P, F) {
+  const t = state.ptier;
+  const list = t === "closed" ? P.closed : P.open.filter(i => i.s.tier === t);
+  const note = t === "closed"
+    ? `<p class="note">These papers look relevant but are behind a paywall, so the tool can't read their full text. Open them through your library.</p>`
+    : `<p class="note">Showing the ${fmtN(P.open.length + P.closed.length)} best matches of ${fmtN(P.total)} papers in Europe PMC. Grouped by how many of your fields appear in the title or abstract.</p>`;
+  if (!list.length) return note + `<p class="empty">No papers in this group.</p>`;
+  return note + `<ol class="papers">` + list.map(p => {
+    const short = p.abstract.length > 320 ? p.abstract.slice(0, 320).replace(/\s\S*$/, "") + "…" : p.abstract;
+    return `<li>
+      <a class="ptitle" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.title)}</a>
+      <div class="meta">${esc(p.authors.split(", ").slice(0, 3).join(", "))}${p.authors.split(", ").length > 3 ? " et al." : ""} · ${esc(p.journal)} ${esc(p.year)}</div>
+      <div class="chips">${chips(F, p.s)}${p.oa ? `<span class="chip tag">Open access</span>` : p.free ? `<span class="chip tag">Free to read</span>` : `<span class="chip tag lock">Paywalled</span>`}${p.hasData ? `<span class="chip tag data">Mentions data accessions</span>` : ""}${t === "closed" ? `<span class="chip tag">${TIERS.find(x => x[0] === p.s.tier)[1]}</span>` : ""}</div>
+      ${p.abstract ? (short === p.abstract ? `<p class="abs">${esc(p.abstract)}</p>` : `<details class="abs"><summary>${esc(short)}</summary><p>${esc(p.abstract)}</p></details>`) : `<p class="abs muted">No abstract available.</p>`}
+      ${p.doi ? `<div class="meta"><a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">doi:${esc(p.doi)}</a></div>` : ""}
+    </li>`;
+  }).join("") + `</ol>`;
+}
+
+function dataHTML(D, F) {
+  const groups = D.groups.filter(g => g.s.tier === state.dtier);
+  const runs = groups.flatMap(g => g.runs);
+  const note = `<p class="note">Found ${fmtN(D.total)} sequencing runs in ENA (mirrors NCBI SRA and DDBJ)${D.prideCount ? ` and ${D.prideCount} PRIDE proteomics projects` : ""}, in ${fmtN(D.groups.length)} studies. Each study is grouped by how many of your fields its titles and sample descriptions mention.${D.total > 2000 ? " Only the first 2,000 runs are shown; add detail to your question to narrow it." : ""}</p>`;
+  if (!groups.length) return note + `<p class="empty">No studies in this group.</p>`;
+  const order = V.dataTypes.map(d => d.key).sort((a, b) => (b === F.dataType) - (a === F.dataType));
+  const tierBar = `<div class="dl"><span>All ${fmtN(runs.length)} runs in this group, ${fmtB(runs.reduce((a, r) => a + runBytes(r), 0))}:</span>
+    <button data-dl="csv" data-scope="tier">Metadata CSV</button><button data-dl="sh" data-scope="tier">Download script</button><button data-dl="txt" data-scope="tier">Link list</button></div>`;
+  return note + tierBar + order.map(k => {
+    const gs = groups.filter(g => g.dk === k);
+    if (!gs.length) return "";
+    const d = V.dataTypes.find(d => d.key === k), n = gs.reduce((a, g) => a + g.runs.length, 0);
+    const pipe = d.pipeline
+      ? `<div class="pipe"><span class="plabel">Suggested pipeline: <a href="${d.pipeline.url}" target="_blank" rel="noopener">${esc(d.pipeline.name)}</a></span><ol>${d.pipeline.steps.map(([s, t]) => `<li><small>${esc(s)}</small>${esc(t)}</li>`).join("")}</ol></div>`
+      : `<div class="pipe"><span class="plabel">No standard pipeline is suggested for this data type yet.</span></div>`;
+    return `<section class="dtype">
+      <header><h3>${esc(d.label)}</h3><span class="count">${gs.length} ${gs.length === 1 ? "study" : "studies"}${n ? `, ${fmtN(n)} runs` : ""}</span>
+      ${n ? `<span class="dlmini"><button data-dl="csv" data-scope="${k}">CSV</button><button data-dl="sh" data-scope="${k}">Script</button></span>` : ""}</header>
+      ${pipe}
+      ${gs.map(g => studyHTML(g, F)).join("")}
+    </section>`;
+  }).join("");
+}
+function studyHTML(g, F) {
+  if (g.pride) return `<details class="study"><summary><span class="acc">${esc(g.study)}</span> <span class="stitle">${esc(g.title)}</span><span class="chips">${chips(F, g.s)}</span></summary>
+    <p class="muted">Mass-spec project in PRIDE. Raw files are listed on its page: <a href="https://www.ebi.ac.uk/pride/archive/projects/${esc(g.study)}" target="_blank" rel="noopener">open ${esc(g.study)}</a></p></details>`;
+  const rows = g.runs.map(r => `<tr><td><a href="https://www.ebi.ac.uk/ena/browser/view/${esc(r.run_accession)}" target="_blank" rel="noopener">${esc(r.run_accession)}</a></td>
+    <td class="wrap">${esc(r.sample_title || r.experiment_title)}</td><td>${esc((r.library_layout || "").toLowerCase())}</td><td class="num">${fmtN(r.read_count)}</td>
+    <td class="files">${fastqs(r).map(u => `<a href="${esc(u)}">${(u.match(/_(\d)\.f(ast)?q/) || [])[1] ? "R" + u.match(/_(\d)\.f(ast)?q/)[1] : "FASTQ"}</a>`).join(" ") || "<span class='muted'>none</span>"} <small>${fmtB(runBytes(r))}</small></td></tr>`).join("");
+  return `<details class="study"><summary><span class="acc">${esc(g.study)}</span> <span class="stitle">${esc(g.title)}</span>
+    <span class="chips">${chips(F, g.s)}<span class="chip tag">${g.runs.length} ${g.runs.length === 1 ? "run" : "runs"}</span></span></summary>
+    <p class="meta"><a href="https://www.ebi.ac.uk/ena/browser/view/${esc(g.study)}" target="_blank" rel="noopener">Study page in ENA</a> · ${esc(g.runs[0]?.instrument_model || "")} · public since ${esc(g.runs[0]?.first_public || "")}</p>
+    <div class="scroll"><table><thead><tr><th>Run</th><th>Sample</th><th>Layout</th><th class="num">Reads</th><th>Files</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
+}
+
+/* ---------- downloads ---------- */
+const CSV_COLS = ["run_accession", "study_accession", "data_type", "similarity", "scientific_name", "study_title", "experiment_title", "sample_title", "sample_description", "tissue_type", "cell_type", "dev_stage", "strain", "library_strategy", "library_source", "library_layout", "instrument_model", "read_count", "fastq_bytes", "first_public", "fastq_urls"];
+function selectedRuns(scope) {
+  return state.data.groups.filter(g => g.s.tier === state.dtier && (scope === "tier" || g.dk === scope))
+    .flatMap(g => g.runs.map(r => ({ ...r, data_type: V.dataTypes.find(d => d.key === g.dk).label, similarity: TIERS.find(t => t[0] === g.s.tier)[1], fastq_urls: fastqs(r).join(" ") })));
+}
+function download(kind, scope) {
+  const runs = selectedRuns(scope), stamp = new Date().toISOString().slice(0, 10);
+  const head = `Data finder export, ${stamp}\nQuestion: ${$("#sentence").textContent}\nENA query: ${state.data.query}`;
+  let text, name, type = "text/plain";
+  if (kind === "csv") {
+    const cell = v => { v = String(v ?? ""); return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
+    text = [CSV_COLS.join(","), ...runs.map(r => CSV_COLS.map(c => cell(r[c])).join(","))].join("\n");
+    name = `metadata_${stamp}.csv`; type = "text/csv";
+  } else if (kind === "sh") {
+    const urls = runs.flatMap(fastqs), total = runs.reduce((a, r) => a + runBytes(r), 0);
+    text = `#!/usr/bin/env bash\n# ${head.replace(/\n/g, "\n# ")}\n# ${urls.length} FASTQ files, about ${fmtB(total)} in total.\n# Run with:  bash download_${stamp}.sh   (needs wget; safe to re-run, it resumes)\nset -e\nmkdir -p fastq && cd fastq\n` + urls.map(u => `wget -c "${u}"`).join("\n") + "\n";
+    name = `download_${stamp}.sh`;
+  } else {
+    text = runs.flatMap(fastqs).join("\n") + "\n"; name = `fastq_links_${stamp}.txt`;
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  if (state.demo) setStatus("Downloads are switched off in this preview. They work on the real website.", true);
+}
+
+/* ---------- saved example for previews that can't reach the internet ---------- */
+function showSnapshot(failed) {
+  const S = window.SNAPSHOT;
+  $("#question").value = S.question; state.question = S.question;
+  renderFields(S.fields);
+  const F = { ...S.fields, ...S.org };
+  state.fields = F; state.demo = true;
+  state.papers = processPapers(F, S.papers);
+  state.data = processData(F, S.data);
+  $("#taxhint").textContent = `NCBI Taxonomy ${F.taxid}: ${F.organismName}`;
+  setStatus(failed ? "This preview can't reach the databases, so it shows a saved result for the first example (captured " + S.captured + "). Live searching works on the real website." : "Saved example from " + S.captured + ". Live searching works on the real website.", failed);
+  if (S.data.trimmed) $("#status").textContent += " To keep the preview small it shows only a few runs per study.";
+  renderResults();
+}
+
+/* ---------- wiring ---------- */
+$("#examples").innerHTML = V.examples.map(e => `<button type="button">${esc(e)}</button>`).join("");
+$("#examples").addEventListener("click", e => { if (e.target.tagName === "BUTTON") { $("#question").value = e.target.textContent; readQuestion(); } });
+$("#qform").addEventListener("submit", e => { e.preventDefault(); readQuestion(); });
+$("#fform").addEventListener("submit", e => { e.preventDefault(); search(); });
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { state.tab = b.dataset.tab; renderResults(); } });
+$("#subtabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { state[state.tab === "papers" ? "ptier" : "dtier"] = b.dataset.tier; renderResults(); } });
+$("#panel").addEventListener("click", e => { const b = e.target.closest("button[data-dl]"); if (b) download(b.dataset.dl, b.dataset.scope); });
+if (window.SNAPSHOT) showSnapshot(false);
+window.__df = { parseQuestion, controlSyn, paperQuery, enaQuery, score, classify, state };
+}
