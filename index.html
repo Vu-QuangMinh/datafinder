@@ -38,6 +38,11 @@ button{font:inherit;cursor:pointer}
 #examples button{background:var(--soft);border:1px solid var(--line);color:var(--ink);padding:7px 12px;font-size:14px;text-align:left}
 #examples button:hover{border-color:var(--ink)}
 #fieldsWrap{border-top:1px solid var(--line)}
+.loading{padding:28px 0;font-size:17px;display:flex;align-items:center;gap:12px}
+.loading.err{color:var(--red)}
+.spin{width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--red);border-radius:50%;animation:spin 1s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
 .readlabel{margin:0 0 4px;font-size:14px;color:var(--mute)}
 ul.tips{margin:0 0 16px;padding:10px 14px 10px 30px;background:var(--redsoft);border-left:4px solid var(--red);font-size:15px}
 ul.tips li{margin:2px 0}
@@ -166,8 +171,8 @@ footer p{max-width:85ch;margin:.3rem 0}
   <p>“Similar” means how many of your question's fields appear in a paper's title and abstract, or in a study's titles and sample descriptions. It is a word match, so always check the study yourself.</p>
 </div></footer>
 
-<script src="vocab.js?v=6"></script>
+<script src="vocab.js?v=7"></script>
 <script src="snapshot.js" onerror="this.remove()"></script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

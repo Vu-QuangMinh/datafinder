@@ -12,7 +12,7 @@ const TIERS = [["very", "Very similar"], ["somewhat", "Somewhat close"], ["not",
 const SCORED = ["dataType", "gene", "tissue", "condition", "control"];
 const LABEL = { dataType: "data type", gene: "gene", tissue: "tissue", condition: "condition", control: "control", organism: "organism" };
 
-const state = { fields: null, papers: null, data: null, tab: "papers", ptier: "very", dtier: "very", demo: false, question: "" };
+const state = { run: 0, fields: null, papers: null, data: null, tab: "papers", ptier: "very", dtier: "very", demo: false, question: "" };
 
 /* ---------- reading the question ---------- */
 function lev(a, b) {
@@ -259,7 +259,9 @@ function paperQuery(F, strict = true) {
 }
 async function epmc(query) {
   const u = `${EBI}/europepmc/webservices/rest/search?format=json&resultType=core&pageSize=100&query=${encodeURIComponent(query)}`;
-  return (await fetch(u)).json();
+  const r = await timed(u);
+  if (!r.ok) throw new Error("Europe PMC " + r.status);
+  return r.json();
 }
 async function fetchPapers(F) {
   const strictQ = paperQuery(F, true), looseQ = paperQuery(F, false);
@@ -308,14 +310,21 @@ function enaQuery(F, strict = true) {
   if (dt && dt.strategies.length && (strict || parts.length === 1)) parts.push(`(${dt.strategies.map(s => `library_strategy="${s}"`).join(" OR ")})`);
   return parts.join(" AND ");
 }
-const enaPost = (path, p) => fetch(`${EBI}/ena/portal/api/${path}`, { method: "POST", body: new URLSearchParams({ result: "read_run", format: "json", ...p }) }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+// every database call gives up after 45 s so a stuck request can't hang the page
+const timed = (url, opt = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 45000); return fetch(url, { ...opt, signal: c.signal }).finally(() => clearTimeout(t)); };
+const enaPost = (path, p) => timed(`${EBI}/ena/portal/api/${path}`, { method: "POST", body: new URLSearchParams({ result: "read_run", format: "json", ...p }) }).then(r => r.ok ? r.json() : Promise.reject(r.status));
 async function fetchRuns(F) {
   const strictQ = enaQuery(F, true), looseQ = enaQuery(F, false), both = strictQ !== looseQ;
-  const [cnt, a, b] = await Promise.all([
+  let [cnt, a, b] = await Promise.all([
     enaPost("count", { query: looseQ }).catch(() => null),
-    enaPost("search", { query: strictQ, fields: ENA_FIELDS, limit: "2000" }),
-    both ? enaPost("search", { query: looseQ, fields: ENA_FIELDS, limit: "2000" }).catch(() => []) : []
+    enaPost("search", { query: strictQ, fields: ENA_FIELDS, limit: "2000" }).catch(() => null),
+    both ? enaPost("search", { query: looseQ, fields: ENA_FIELDS, limit: "1500" }).catch(() => null) : []
   ]);
+  // never show "0 studies" silently: if ENA counted runs but sent no list, treat it as a failed answer so the user can retry
+  if (a === null && (b === null || !b.length)) throw new Error("ENA search failed");
+  const total = cnt ? +(cnt.count ?? cnt[0]?.count ?? 0) : 0;
+  if (total > 0 && !(a || []).length && !(b || []).length) throw new Error("ENA counted runs but returned none");
+  a = a || []; b = b || [];
   const seen = new Set(a.map(r => r.run_accession)), runs = [...a, ...b.filter(r => !seen.has(r.run_accession))];
   return { query: looseQ, strict: a.length, loose: both, total: cnt ? +(cnt.count ?? cnt[0]?.count ?? runs.length) : runs.length, runs };
 }
@@ -356,20 +365,23 @@ async function search() {
   }
   Object.assign(F, { organismName: org.name, organismCommon: org.common || [], taxid: org.taxid });
   $("#taxhint").textContent = `NCBI Taxonomy ${org.taxid}: ${org.name} (includes strains and subspecies)`;
-  setStatus("Searching Europe PMC, ENA and PRIDE…");
-  try {
-    const retry = f => f(F).catch(() => new Promise(r => setTimeout(r, 1500)).then(() => f(F)));
-    const [p, d, pr] = await Promise.allSettled([retry(fetchPapers), retry(fetchRuns), fetchPride(F)]);
-    if (p.status === "rejected" && d.status === "rejected") throw p.reason;
-    state.fields = F; state.demo = false;
-    state.papers = processPapers(F, p.value || { total: 0, query: "", results: [] });
-    state.data = processData(F, { ...(d.value || { total: 0, query: "", runs: [] }), pride: pr.value || [] });
-    setStatus(p.status === "rejected" ? "Europe PMC (papers) didn't answer, so only data is shown. Try again in a minute for papers." : d.status === "rejected" ? "ENA (sequencing data) didn't answer, so only papers are shown. Try again in a minute for data." : "", p.status === "rejected" || d.status === "rejected");
-    renderResults();
-  } catch (e) {
-    if (window.SNAPSHOT) return showSnapshot(true);
-    setStatus("A database didn't answer. Please try again in a minute.", true);
-  }
+  // Papers and data load separately: whichever answers first is shown first, the other tab says it's still searching.
+  const run = ++state.run;
+  state.fields = F; state.demo = false; state.userTab = false; state.started = Date.now();
+  state.papers = { loading: true, total: 0, open: [], closed: [] };
+  state.data = { loading: true, total: 0, groups: [] };
+  setStatus("");
+  renderResults();
+  clearInterval(state.ticker);
+  state.ticker = setInterval(() => { if (state.papers.loading || state.data.loading) renderResults(); else clearInterval(state.ticker); }, 1000);
+  const retry = f => f(F).catch(() => new Promise(r => setTimeout(r, 1500)).then(() => f(F)));
+  const arrived = which => { if (!state.userTab && state[which === "papers" ? "data" : "papers"].loading) state.tab = which; renderResults(); };
+  const papersP = retry(fetchPapers).then(p => { if (run !== state.run) return; state.papers = processPapers(F, p); arrived("papers"); })
+    .catch(() => { if (run !== state.run) return; state.papers = { failed: true, total: 0, open: [], closed: [] }; renderResults(); });
+  const dataP = Promise.all([retry(fetchRuns), fetchPride(F)]).then(([d, pr]) => { if (run !== state.run) return; state.data = processData(F, { ...d, pride: pr }); arrived("data"); })
+    .catch(() => { if (run !== state.run) return; state.data = { failed: true, total: 0, groups: [] }; renderResults(); });
+  await Promise.all([papersP, dataP]);
+  if (run === state.run && state.papers.failed && state.data.failed && window.SNAPSHOT) showSnapshot(true);
 }
 function setStatus(t, err) { const s = $("#status"); s.textContent = t; s.className = err ? "status err" : "status"; s.hidden = !t; }
 
@@ -403,10 +415,12 @@ const runBytes = r => (r.fastq_bytes || "").split(";").reduce((a, b) => a + (+b 
 
 function resultTips(P, D, F) {
   const t = [], filled = MAIN.filter(k => F[k]);
-  if (!D.total && !P.total) t.push("Nothing found. Try a broader or different word for the condition, or check the organism name.");
+  if (D.failed) D = { total: NaN, groups: [] }; // unknown, not zero
+  if (P.failed) P = { total: NaN, open: [], closed: [] };
+  if (D.total === 0 && P.total === 0) t.push("Nothing found. Try a broader or different word for the condition, or check the organism name.");
   else {
     if (D.loose && D.strict === 0 && D.total) t.push(`No dataset mentions all of ${filled.map(k => LABEL[k]).join(" + ")}, so the data shown matches your ${LABEL[filled[0]]} only. Try removing the ${filled.slice(1).map(k => LABEL[k]).join(" or ")}.`);
-    if (!D.total) t.push("No sequencing data mentions these words. Study titles are short, so try a simpler or more common term for the condition.");
+    if (D.total === 0) t.push("No sequencing data mentions these words. Study titles are short, so try a simpler or more common term for the condition.");
     if (D.total > 3000 || (P.strict ?? P.total) > 5000) t.push(`That's a lot of results. Narrow it by adding ${["tissue", "gene"].filter(k => !F[k]).concat(F.dataType ? [] : ["a data type"]).join(", ") || "more specific words"}.`);
   }
   return t.length ? `<ul class="tips">${t.map(x => `<li>${x}</li>`).join("")}</ul>` : "";
@@ -416,15 +430,25 @@ function renderResults() {
   const pc = t => P.open.filter(i => i.s.tier === t).length;
   const dc = t => D.groups.filter(g => g.s.tier === t).length;
   $("#results").hidden = false;
+  const badge = (X, n) => X.loading ? "searching…" : X.failed ? "no answer" : n;
   $("#tabs").innerHTML = `
-    <button role="tab" data-tab="papers" aria-selected="${state.tab === "papers"}">Papers <span>${fmtN(P.open.length + P.closed.length)}</span></button>
-    <button role="tab" data-tab="data" aria-selected="${state.tab === "data"}">Data <span>${fmtN(D.groups.length)} studies</span></button>`;
+    <button role="tab" data-tab="papers" aria-selected="${state.tab === "papers"}">Papers <span>${badge(P, fmtN(P.open.length + P.closed.length))}</span></button>
+    <button role="tab" data-tab="data" aria-selected="${state.tab === "data"}">Data <span>${badge(D, fmtN(D.groups.length) + " studies")}</span></button>`;
+  const X = state.tab === "papers" ? P : D, name = state.tab === "papers" ? "papers in Europe PMC" : "sequencing data in ENA and PRIDE";
+  if (X.loading || X.failed) {
+    const secs = Math.round((Date.now() - state.started) / 1000);
+    $("#subtabs").innerHTML = "";
+    $("#panel").innerHTML = X.loading
+      ? `<p class="loading"><span class="spin"></span>Still searching ${name}… ${secs} s so far. This usually takes 5 to 30 seconds.${(state.tab === "papers" ? D : P).loading || (state.tab === "papers" ? D : P).failed ? "" : ` The ${state.tab === "papers" ? "Data" : "Papers"} tab is ready to look at meanwhile.`}</p>`
+      : `<p class="loading err">The ${state.tab === "papers" ? "Europe PMC" : "ENA"} database didn't answer this time. The other tab still has results. Click “Search public data” again in a minute to retry.</p>`;
+    return;
+  }
   const sub = state.tab === "papers"
     ? [...TIERS.map(([k, l]) => [k, l, pc(k)]), ["closed", "Closed access", P.closed.length]]
     : TIERS.map(([k, l]) => [k, l, dc(k)]);
   const cur = state.tab === "papers" ? "ptier" : "dtier";
   $("#subtabs").innerHTML = sub.map(([k, l, n]) => `<button data-tier="${k}" aria-pressed="${state[cur] === k}">${l} <span>${n}</span></button>`).join("");
-  $("#panel").innerHTML = resultTips(P, D, F) + (state.tab === "papers" ? papersHTML(P, F) : dataHTML(D, F));
+  $("#panel").innerHTML = (P.loading || D.loading ? "" : resultTips(P, D, F)) + (state.tab === "papers" ? papersHTML(P, F) : dataHTML(D, F));
 }
 
 function papersHTML(P, F) {
@@ -528,7 +552,7 @@ $("#examples").innerHTML = V.examples.map(e => `<button type="button">${esc(e)}<
 $("#examples").addEventListener("click", e => { if (e.target.tagName === "BUTTON") { $("#question").value = e.target.textContent; readQuestion(); } });
 $("#qform").addEventListener("submit", e => { e.preventDefault(); readQuestion(); });
 $("#fform").addEventListener("submit", e => { e.preventDefault(); search(); });
-$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { state.tab = b.dataset.tab; renderResults(); } });
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { state.tab = b.dataset.tab; state.userTab = true; renderResults(); } });
 $("#subtabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { state[state.tab === "papers" ? "ptier" : "dtier"] = b.dataset.tier; renderResults(); } });
 $("#panel").addEventListener("click", e => { const b = e.target.closest("button[data-dl]"); if (b) download(b.dataset.dl, b.dataset.scope); });
 if (window.SNAPSHOT) showSnapshot(false);
