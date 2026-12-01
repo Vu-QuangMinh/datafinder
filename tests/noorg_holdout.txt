@@ -1,0 +1,18 @@
+# No-organism questions, HOLDOUT (written Dec 1 before the change; run once at the end, never tuned on).
+# question | taxid | data type | condition | tissue | gene | control
+## noorg_holdout
+clinical trials on intermittent fasting | none | clinical | fasting | - | - | -
+datasets about drought stress | none | datasets | drought | - | - | -
+structures of insulin receptor | none | structure | - | - | insulin receptor | -
+proteomics of cerebrospinal fluid in alzheimer's | none | proteomics | alzheimer | cerebrospinal | - | -
+metabolomics of urine in kidney disease | none | metabolomics | kidney disease | urine | - | -
+rna-seq on wound healing | none | rnaseq | wound | - | - | -
+trials of vitamin D in pregnancy | none | clinical | vitamin d | - | - | -
+electron microscopy of mitochondria | none | imaging | - | mitochondria | - | -
+metagenomics of permafrost | none | metagenome | - | permafrost | - | -
+any data about salinity stress | none | - | salinity | - | - | -
+ATAC-seq in T cells | none | atac | - | t cell | - | -
+datasets on lead exposure | none | datasets | lead | - | - | -
+microarrays on obesity | none | array | obesity | - | - | -
+single-cell data of the retina | none | scrnaseq | - | retina | - | -
+trials for migraine | none | clinical | migraine | - | - | -

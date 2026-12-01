@@ -95,6 +95,11 @@ function parseQuestion(q) {
   const forM = main.match(/\bfor\s+(?:the\s+)?(?:gene\s+)?([A-Za-z0-9\-]+)/);
   if (forM && geneLike(forM[1]) && !notGene(forM[1])) F.gene = forM[1];
   else for (const w of q.split(/[\s,?()]+/)) if (w && geneLike(w) && (/\d/.test(w) || /^[a-z]+-/i.test(w)) && !notGene(w) && !/^\d/.test(w) && !findPhrase(F.organism, w)) { F.gene = w; break; }
+  // an all-capitals symbol such as CTCF or BRCA (not a known acronym or condition word)
+  if (!F.gene) for (const w of q.split(/[\s,?()]+/)) if (/^[A-Z][A-Z0-9]{2,7}$/.test(w) && !notGene(w) && !bestMatch(w, V.conditions)) { F.gene = w; break; }
+  // a named protein: "spike glycoprotein", "insulin receptor", "p38 kinase"
+  if (!F.gene) { const pm = main.match(/\b(?:of|for|on|in)\s+(?:the\s+|a\s+)?((?:[a-z0-9\-]+\s+)?[a-z0-9\-]+\s+(?:glycoprotein|protein|receptor|kinase|channel|transporter|enzyme|antibody|antibodies))\b/i);
+    if (pm && !V.filler.includes(pm[1].split(" ")[0].toLowerCase())) F.gene = pm[1].replace(/\s+(antibodies)$/i, " antibody"); }
   if (F.gene) used.push(F.gene.toLowerCase());
 
   // whatever is left of the question (minus filler words) describes the condition
@@ -156,18 +161,19 @@ const FIELD_ORDER = ["organism", "dataType", "condition", "control", "tissue", "
 function renderFields(F) {
   state.fields = F;
   const dtOpts = `<option value="">Everything (all kinds, split by type)</option>` + V.dataTypes.filter(d => d.key !== "other").map(d => `<option value="${d.key}"${F.dataType === d.key ? " selected" : ""}>${esc(d.label)}</option>`).join("");
-  const box = (k, input, hint) => `<div class="field${k === "organism" ? " req" : ""}"><label for="f-${k}">${esc(LABEL[k][0].toUpperCase() + LABEL[k].slice(1))}${k === "organism" ? " <span>required</span>" : k === "dataType" ? " <span class=\"opt\">optional</span>" : ""}</label>${input}${hint || ""}</div>`;
+  const box = (k, input, hint) => `<div class="field${k === "organism" ? " req" : ""}"><label for="f-${k}">${esc(LABEL[k][0].toUpperCase() + LABEL[k].slice(1))}${k === "organism" ? " <span class=\"opt\">recommended</span>" : k === "dataType" ? " <span class=\"opt\">optional</span>" : ""}</label>${input}${hint || ""}</div>`;
   const syn = k => `<input class="syn" id="s-${k}" value="${esc((F.syn[k] || []).filter(s => s !== String(F[k]).toLowerCase()).join(", "))}" placeholder="also search for… (comma separated)" aria-label="${LABEL[k]} synonyms">`;
   $("#fields").innerHTML = FIELD_ORDER.map(k => {
     if (k === "dataType") return box(k, `<select id="f-dataType">${dtOpts}</select>`, `<p class="hint">Leave on “Everything” to search all sources. Results are split by data type.</p>`);
-    if (k === "organism") return box(k, `<input id="f-organism" list="orgs" value="${esc(F.organism)}" placeholder="e.g. Caenorhabditis elegans" autocomplete="off">`, `<p class="hint" id="taxhint">${F.organism ? "" : "Start typing a species name."}</p>`);
+    if (k === "organism") return box(k, `<input id="f-organism" list="orgs" value="${esc(F.organism)}" placeholder="e.g. Caenorhabditis elegans" autocomplete="off">`, `<p class="hint" id="taxhint">${F.organism ? "" : "Empty = all species. Start typing a species name to narrow it."}</p>`);
     return box(k, `<input id="f-${k}" value="${esc(F[k])}" placeholder="${{ condition: "e.g. hypoxia", control: "e.g. control", tissue: "e.g. liver (optional)", gene: "e.g. hif-1 (optional)" }[k]}">`, syn(k) + (k === "condition" && F.condition ? `<p class="hint" id="condhint">${F.recognized ? "Recognised. Related words are added above; edit them freely." : "Not in our word list yet, so it will be searched as typed and word by word."}</p>` : ""));
   }).join("");
   $("#fieldsWrap").hidden = false;
   const tips = [];
   if (F.fixes?.length) tips.push(`Did you mean ${F.fixes.map(f => `<b>${esc(f.meant)}</b> (you typed “${esc(f.typed)}”)`).join(", ")}? We searched the corrected spelling.`);
   if (F.unused?.length) tips.push(`We didn't use: ${F.unused.map(w => `<b>${esc(w)}</b>`).join(", ")}. If a word matters, type it into the right box below.`);
-  if (!F.organism) tips.push("We couldn't find an organism. Please type one in the Organism box (common names like “mouse” or “zebrafish” work).");
+  if (!F.organism) tips.push("No organism found, so every species will be searched. Add one in the Organism box (common names like “mouse” or “zebrafish” work) to get fewer, closer results.");
+  if (!F.organism && !F.condition && !F.tissue && !F.gene) tips.push("Please add an organism, or a condition, gene or tissue, so there is something to search for.");
   if (F.organism && !F.condition && !F.tissue && !F.gene) tips.push("Tip: add a condition (e.g. hypoxia, heat stress, a drug) so the results are about your question, not everything on this organism.");
   if (F.condition && !F.recognized && !(F.syn.condition || []).length) tips.push(`“${esc(F.condition)}” isn't in our word list, so it's searched as typed. Add other words for it in the “also search for” line to widen the search.`);
   $("#readtips").innerHTML = tips.map(t => `<li>${t}</li>`).join("");
@@ -185,7 +191,7 @@ function readFields() {
 function sentence() {
   const F = readFields(), dt = V.dataTypes.find(d => d.key === F.dataType);
   const b = (v, ph) => v ? `<b>${esc(v)}</b>` : `<i>${ph}</i>`;
-  $("#sentence").innerHTML = `What ${dt ? b(dt.label) + " data" : b("", "data of any type")} exists for ${b(F.gene, "any gene")} in ${b(F.tissue, "any tissue")} of ${b(F.organism, "[organism]")} under ${b(F.condition, "any condition")} compared to ${b(F.control, "anything")}?`;
+  $("#sentence").innerHTML = `What ${dt ? b(dt.label) + " data" : b("", "data of any type")} exists for ${b(F.gene, "any gene")} in ${b(F.tissue, "any tissue")} of ${b(F.organism, "any organism")} under ${b(F.condition, "any condition")} compared to ${b(F.control, "anything")}?`;
 }
 let sugTimer;
 function orgSuggest(e) {
@@ -257,6 +263,7 @@ const chips = (F, s) => SCORED.filter(k => F[k]).map(k => `<span class="chip ${s
 /* ---------- papers (Europe PMC) ---------- */
 const q = t => `"${t.replace(/"/g, "")}"`;
 function orgTerms(F) {
+  if (!F.organismName) return []; // no organism: search every species
   const [g, sp] = F.organismName.split(" ");
   const generic = ["patient", "patients", "people", "worm", "worms", "fly", "flies", "frog", "corn"];
   return uniq([F.organismName, sp ? `${g[0]}. ${sp}` : "", ...F.organismCommon.filter(c => !generic.includes(c)).slice(0, 3)]);
@@ -269,7 +276,8 @@ function paperQuery(F, strict = true) {
   const use = strict ? fields : fields.slice(0, 1);
   const clauses = use.map(k => `(${termsFor(F, k).slice(0, 20).map(q).join(" OR ")})`);
   if (!clauses.length && F.dataType) clauses.push(`(${termsFor(F, "dataType").slice(0, 5).map(q).join(" OR ")})`);
-  return [`(${orgTerms(F).map(q).join(" OR ")})`, ...clauses].join(" AND ");
+  const org = orgTerms(F);
+  return [org.length ? `(${org.map(q).join(" OR ")})` : "", ...clauses].filter(Boolean).join(" AND ");
 }
 async function epmc(query) {
   const u = `${EBI}/europepmc/webservices/rest/search?format=json&resultType=core&pageSize=100&query=${encodeURIComponent(query)}`;
@@ -319,10 +327,10 @@ function enaQuery(F, strict = true) {
     return kw.length ? `(${kw.flatMap(t => ["study_title", "experiment_title", "sample_title", "sample_description"].map(f => one(f, t))).join(" OR ")})` : "";
   };
   const fields = MAIN.filter(k => F[k]);
-  const parts = [`tax_tree(${F.taxid})`, ...(strict ? fields : fields.slice(0, 1)).map(clause).filter(Boolean)];
+  const parts = [F.taxid ? `tax_tree(${F.taxid})` : "", ...(strict ? fields : fields.slice(0, 1)).map(clause).filter(Boolean)];
   const dt = V.dataTypes.find(d => d.key === F.dataType);
   if (dt && dt.strategies.length && (strict || parts.length === 1)) parts.push(`(${dt.strategies.map(s => `library_strategy="${s}"`).join(" OR ")})`);
-  return parts.join(" AND ");
+  return parts.filter(Boolean).join(" AND ");
 }
 // every database call gives up after 45 s so a stuck request can't hang the page
 const timed = (url, opt = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 45000); return fetch(url, { ...opt, signal: c.signal }).finally(() => clearTimeout(t)); };
@@ -347,7 +355,7 @@ async function fetchRuns(F) {
 const SEQ_TYPES = V.dataTypes.filter(d => d.strategies.length || d.key === "scrnaseq" || d.key === "metagenome").map(d => d.key);
 async function fetchOther(F) {
   const S = window.DF_SOURCES, want = F.dataType ? [F.dataType] : Object.keys(S);
-  const keys = want.filter(k => S[k] && !(S[k].humanOnly && F.taxid !== 9606));
+  const keys = want.filter(k => S[k] && !(S[k].humanOnly && F.taxid && F.taxid !== 9606));
   const fields = MAIN.filter(k => F[k]).map(k => termsFor(F, k));
   const out = await Promise.all(keys.map(k => S[k].run(orgTerms(F), fields, F).then(r => ({ k, ...r })).catch(() => ({ k, failed: true, total: 0, items: [] }))));
   return out.map(o => ({ ...o, name: S[o.k].name }));
@@ -371,16 +379,15 @@ function processData(F, raw) {
 /* ---------- search ---------- */
 async function search() {
   const F = readFields();
-  if (!F.organism) { $("#f-organism").focus(); $("#taxhint").textContent = "Please choose an organism first."; return; }
-  setStatus("Looking up the organism…");
-  let org = null;
-  try { org = await resolveOrganism(F.organism); } catch {}
+  if (!F.organism && !F.condition && !F.gene && !F.tissue) { $("#f-condition").focus(); setStatus("Please fill in an organism or at least one of condition, gene or tissue.", true); return; }
+  let org = { name: "", taxid: null, common: [] };
+  if (F.organism) { setStatus("Looking up the organism…"); org = null; try { org = await resolveOrganism(F.organism); } catch {} }
   if (!org) {
     if (window.SNAPSHOT) return showSnapshot(true);
     setStatus(""); $("#taxhint").textContent = "Couldn't find that organism in the NCBI/ENA taxonomy. Check the spelling."; return;
   }
   Object.assign(F, { organismName: org.name, organismCommon: org.common || [], taxid: org.taxid });
-  $("#taxhint").textContent = `NCBI Taxonomy ${org.taxid}: ${org.name} (includes strains and subspecies)`;
+  $("#taxhint").textContent = org.taxid ? `NCBI Taxonomy ${org.taxid}: ${org.name} (includes strains and subspecies)` : "No organism: searching all species.";
   // Papers and data load separately: whichever answers first is shown first, the other tab says it's still searching.
   const run = ++state.run;
   state.fields = F; state.demo = false; state.userTab = false; state.started = Date.now();

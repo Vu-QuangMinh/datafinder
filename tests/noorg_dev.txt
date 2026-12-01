@@ -1,0 +1,23 @@
+# No-organism questions, DEV set (Dec 1). Used while building the "organism optional" change.
+# question | taxid (none = no organism expected) | data type | condition | tissue | gene | control
+## noorg_dev
+clinical trials for long covid | none | clinical | covid | - | - | -
+any trials testing psilocybin for depression | none | clinical | depression | - | - | -
+datasets about microplastics in soil | none | datasets | microplastic | soil | - | -
+protein structures of spike glycoprotein | none | structure | - | - | spike | -
+proteomics of exosomes | none | proteomics | - | exosome | - | -
+metabolomics of gut microbiome under antibiotics | none | metabolomics | antibiotic | gut | - | -
+rna-seq of tumors treated with cisplatin | none | rnaseq | cisplatin | tumor | - | -
+single cell data on fibrosis | none | scrnaseq | fibrosis | - | - | -
+what data exists on heat stress | none | - | heat stress | - | - | -
+microscopy images of biofilms | none | imaging | biofilm | - | - | -
+datasets on ocean acidification | none | datasets | ocean acidification | - | - | -
+metagenomes from hot springs | none | metagenome | - | hot spring | - | -
+trials of ketogenic diet in epilepsy | none | clinical | epilepsy | - | - | -
+crystal structures of TP53 | none | structure | - | - | TP53 | -
+lipidomics in insulin resistance | none | metabolomics | insulin resistance | - | - | -
+ChIP-seq of CTCF | none | chip | - | - | CTCF | -
+microarray data on hypoxia | none | array | hypoxia | - | - | -
+any data on wastewater antibiotic resistance | none | - | antibiotic resistance | wastewater | - | -
+imaging of organoids | none | imaging | - | organoid | - | -
+datasets on cadmium toxicity | none | datasets | cadmium | - | - | -

@@ -1,0 +1,522 @@
+[
+ {
+  "group": "noorg_dev",
+  "q": "clinical trials for long covid",
+  "taxid": "none",
+  "dt": "clinical",
+  "cond": "covid",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "clinical",
+   "c": "long covid",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_dev",
+  "q": "any trials testing psilocybin for depression",
+  "taxid": "none",
+  "dt": "clinical",
+  "cond": "depression",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "clinical",
+   "c": "testing psilocybin depression",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_dev",
+  "q": "datasets about microplastics in soil",
+  "taxid": "none",
+  "dt": "datasets",
+  "cond": "microplastic",
+  "tissue": "soil",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "datasets",
+   "c": "microplastics",
+   "t": "soil",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_dev",
+  "q": "protein structures of spike glycoprotein",
+  "taxid": "none",
+  "dt": "structure",
+  "cond": "-",
+  "tissue": "-",
+  "gene": "spike",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "structure",
+   "c": "",
+   "t": "",
+   "g": "spike glycoprotein",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": false,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_dev",
+  "q": "proteomics of exosomes",
+  "taxid": "none",
+  "dt": "proteomics",
+  "cond": "-",
+  "tissue": "exosome",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "proteomics",
+   "c": "",
+   "t": "exosomes",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_dev",
+  "q": "metabolomics of gut microbiome under antibiotics",
+  "taxid": "none",
+  "dt": "metabolomics",
+  "cond": "antibiotic",
+  "tissue": "gut",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "metabolomics",
+   "c": "antibiotics",
+   "t": "gut",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_dev",
+  "q": "rna-seq of tumors treated with cisplatin",
+  "taxid": "none",
+  "dt": "rnaseq",
+  "cond": "cisplatin",
+  "tissue": "tumor",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "rnaseq",
+   "c": "cisplatin",
+   "t": "tumors",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_dev",
+  "q": "single cell data on fibrosis",
+  "taxid": "none",
+  "dt": "scrnaseq",
+  "cond": "fibrosis",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "scrnaseq",
+   "c": "fibrosis",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_dev",
+  "q": "what data exists on heat stress",
+  "taxid": "none",
+  "dt": "-",
+  "cond": "heat stress",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "",
+   "c": "heat stress",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_dev",
+  "q": "microscopy images of biofilms",
+  "taxid": "none",
+  "dt": "imaging",
+  "cond": "biofilm",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "imaging",
+   "c": "biofilms",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_dev",
+  "q": "datasets on ocean acidification",
+  "taxid": "none",
+  "dt": "datasets",
+  "cond": "ocean acidification",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "datasets",
+   "c": "ocean acidification",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_dev",
+  "q": "metagenomes from hot springs",
+  "taxid": "none",
+  "dt": "metagenome",
+  "cond": "-",
+  "tissue": "hot spring",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "metagenome",
+   "c": "",
+   "t": "hot springs",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_dev",
+  "q": "trials of ketogenic diet in epilepsy",
+  "taxid": "none",
+  "dt": "clinical",
+  "cond": "epilepsy",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "clinical",
+   "c": "ketogenic diet epilepsy",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_dev",
+  "q": "crystal structures of TP53",
+  "taxid": "none",
+  "dt": "structure",
+  "cond": "-",
+  "tissue": "-",
+  "gene": "TP53",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "structure",
+   "c": "",
+   "t": "",
+   "g": "TP53",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_dev",
+  "q": "lipidomics in insulin resistance",
+  "taxid": "none",
+  "dt": "metabolomics",
+  "cond": "insulin resistance",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "metabolomics",
+   "c": "insulin resistance",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_dev",
+  "q": "ChIP-seq of CTCF",
+  "taxid": "none",
+  "dt": "chip",
+  "cond": "-",
+  "tissue": "-",
+  "gene": "CTCF",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "chip",
+   "c": "",
+   "t": "",
+   "g": "CTCF",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_dev",
+  "q": "microarray data on hypoxia",
+  "taxid": "none",
+  "dt": "array",
+  "cond": "hypoxia",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "array",
+   "c": "hypoxia",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_dev",
+  "q": "any data on wastewater antibiotic resistance",
+  "taxid": "none",
+  "dt": "-",
+  "cond": "antibiotic resistance",
+  "tissue": "wastewater",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "",
+   "c": "antibiotic resistance",
+   "t": "wastewater",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_dev",
+  "q": "imaging of organoids",
+  "taxid": "none",
+  "dt": "imaging",
+  "cond": "-",
+  "tissue": "organoid",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "imaging",
+   "c": "",
+   "t": "organoids",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_dev",
+  "q": "datasets on cadmium toxicity",
+  "taxid": "none",
+  "dt": "datasets",
+  "cond": "cadmium",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "datasets",
+   "c": "cadmium toxicity",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ }
+]

@@ -43,7 +43,7 @@ window.DF_SOURCES = (() => {
     array: { name: "NCBI GEO", run: async (org, fields, F) => {
       const run = async strict => {
         const f = (strict ? fields : fields.slice(0, 1)).map(t => `(${t.slice(0, 10).map(x => `"${x}"`).join(" OR ")})`);
-        const term = [`"${F.organismName}"[Organism]`, `gse[ETYP]`, `"expression profiling by array"[DataSet Type]`, ...f].join(" AND ");
+        const term = [F.organismName ? `"${F.organismName}"[Organism]` : "", `gse[ETYP]`, `"expression profiling by array"[DataSet Type]`, ...f].filter(Boolean).join(" AND ");
         const s = await get(`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&retmode=json&retmax=100&term=${encodeURIComponent(term)}`);
         const ids = s.esearchresult?.idlist || [];
         if (!ids.length) return { total: +s.esearchresult?.count || 0, items: [] };

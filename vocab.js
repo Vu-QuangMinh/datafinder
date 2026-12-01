@@ -119,7 +119,7 @@ window.VOCAB = {
     { key: "metabolomics", label: "Metabolomics / lipidomics", syn: ["metabolomics", "metabolome", "metabolomic", "metabolite", "metabolites", "lipidomics", "lipidome", "lipids", "lipid profile", "nmr metabolomics"],
       strategies: [], source: "metabolights",
       pipeline: { name: "XCMS + MetaboAnalyst", url: "https://www.metaboanalyst.ca", steps: [["Peak picking", "XCMS"], ["Annotation", "CAMERA / GNPS"], ["Normalisation", "MetaboAnalyst"], ["Statistics", "MetaboAnalyst"]] } },
-    { key: "structure", label: "Protein structures", syn: ["structure", "structures", "protein structure", "protein structures", "crystal structure", "cryo-em", "cryoem", "x-ray structure", "3d structure"],
+    { key: "structure", label: "Protein structures", syn: ["structure", "structures", "protein structure", "protein structures", "crystal structure", "crystal structures", "crystal", "cryo-em", "cryoem", "x-ray structure", "3d structure"],
       strategies: [], source: "pdbe",
       pipeline: { name: "Mol* / ChimeraX", url: "https://www.rbvi.ucsf.edu/chimerax/", steps: [["View", "Mol* viewer (in the PDBe page)"], ["Compare", "ChimeraX matchmaker"], ["Predicted models", "AlphaFold DB"]] } },
     { key: "imaging", label: "Imaging / microscopy", syn: ["imaging", "image", "images", "microscopy", "confocal", "electron microscopy", "light sheet", "histology", "tomography"],
@@ -211,11 +211,15 @@ window.VOCAB = {
     ["hair cell", "hair cells", "lateral line"], ["stem cell", "stem cells", "ipsc", "ipscs", "ips cells", "induced pluripotent"], ["fibroblast", "fibroblasts"], ["skin", "epidermis", "hypodermis"], ["adipose", "fat tissue", "adipocyte"],
     ["pancreas", "islet", "islets", "beta cell"], ["spleen"], ["bone marrow"], ["retina", "retinal"], ["ovary", "ovarian"], ["testis", "testes"],
     ["germline", "gonad", "germ cells"], ["oocyte", "oocytes"], ["embryo", "embryos", "embryonic"], ["larva", "larvae", "larval"],
-    ["pharynx", "pharyngeal"], ["head"], ["wing", "wing disc"], ["root", "roots"], ["leaf", "leaves"], ["shoot"], ["seed", "seeds"], ["flower", "flowers"]
+    ["pharynx", "pharyngeal"], ["head"], ["wing", "wing disc"], ["root", "roots"], ["leaf", "leaves"], ["shoot"], ["seed", "seeds"], ["flower", "flowers"],
+    // sample sites and environments (for questions without an organism)
+    ["soil", "soils", "rhizosphere"], ["sediment", "sediments"], ["seawater", "sea water", "ocean", "marine"], ["freshwater", "lake", "river"],
+    ["wastewater", "sewage", "activated sludge"], ["hot spring", "hot springs", "hydrothermal"], ["air", "airborne", "dust"], ["hospital", "hospital surfaces"],
+    ["tumor", "tumors", "tumour", "tumours", "cancer tissue"], ["exosome", "exosomes", "extracellular vesicle", "extracellular vesicles"], ["urine", "urinary"], ["saliva"], ["stool", "feces", "faeces", "fecal"]
   ],
 
   // words that are never a gene name
-  notGenes: ["RNA", "DNA", "WGS", "ATAC", "CHIP", "SNP", "SNPS", "PBMC", "LPS", "USA", "WT", "CRISPR", "RNAI", "H2O2", "WGBS", "RRBS"],
+  notGenes: ["RNA", "DNA", "WGS", "ATAC", "CHIP", "SNP", "SNPS", "PBMC", "LPS", "USA", "WT", "CRISPR", "RNAI", "H2O2", "WGBS", "RRBS", "HIV", "AIDS", "COPD", "ALS", "PTSD", "ADHD", "NASH", "NAFLD", "MASLD", "IBD", "PCOS", "TBI", "SCI", "PAH", "PAHS", "PFAS", "PCB", "PCBS", "COVID", "SARS", "MERS", "PDB", "GEO", "SRA", "ENA", "EMPIAR", "PRIDE", "NMR", "LC", "MS", "GC", "EM", "ICU", "BMI", "UV", "ROS", "ATP", "MRI", "CT", "PET", "EEG", "ECG", "EHR", "RCT"],
 
   examples: [
     "What data exist for C. elegans under anaerobic versus control?",

@@ -1,0 +1,392 @@
+[
+ {
+  "group": "noorg_holdout",
+  "q": "clinical trials on intermittent fasting",
+  "taxid": "none",
+  "dt": "clinical",
+  "cond": "fasting",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "clinical",
+   "c": "intermittent fasting",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_holdout",
+  "q": "datasets about drought stress",
+  "taxid": "none",
+  "dt": "datasets",
+  "cond": "drought",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "datasets",
+   "c": "drought stress",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_holdout",
+  "q": "structures of insulin receptor",
+  "taxid": "none",
+  "dt": "structure",
+  "cond": "-",
+  "tissue": "-",
+  "gene": "insulin receptor",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "structure",
+   "c": "",
+   "t": "",
+   "g": "insulin receptor",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_holdout",
+  "q": "proteomics of cerebrospinal fluid in alzheimer's",
+  "taxid": "none",
+  "dt": "proteomics",
+  "cond": "alzheimer",
+  "tissue": "cerebrospinal",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "proteomics",
+   "c": "cerebrospinal fluid alzheimer's",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": false,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_holdout",
+  "q": "metabolomics of urine in kidney disease",
+  "taxid": "none",
+  "dt": "metabolomics",
+  "cond": "kidney disease",
+  "tissue": "urine",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "metabolomics",
+   "c": "disease",
+   "t": "urine kidney",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": false,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_holdout",
+  "q": "rna-seq on wound healing",
+  "taxid": "none",
+  "dt": "rnaseq",
+  "cond": "wound",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "rnaseq",
+   "c": "wound healing",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_holdout",
+  "q": "trials of vitamin D in pregnancy",
+  "taxid": "none",
+  "dt": "clinical",
+  "cond": "vitamin d",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "clinical",
+   "c": "vitamin d pregnancy",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_holdout",
+  "q": "electron microscopy of mitochondria",
+  "taxid": "none",
+  "dt": "imaging",
+  "cond": "-",
+  "tissue": "mitochondria",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "imaging",
+   "c": "mitochondria",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": false,
+   "tissue": false,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_holdout",
+  "q": "metagenomics of permafrost",
+  "taxid": "none",
+  "dt": "metagenome",
+  "cond": "-",
+  "tissue": "permafrost",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "metagenome",
+   "c": "permafrost",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": false,
+   "tissue": false,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_holdout",
+  "q": "any data about salinity stress",
+  "taxid": "none",
+  "dt": "-",
+  "cond": "salinity",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "",
+   "c": "salinity stress",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_holdout",
+  "q": "ATAC-seq in T cells",
+  "taxid": "none",
+  "dt": "atac",
+  "cond": "-",
+  "tissue": "t cell",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "atac",
+   "c": "",
+   "t": "t cells",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_holdout",
+  "q": "datasets on lead exposure",
+  "taxid": "none",
+  "dt": "datasets",
+  "cond": "lead",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "datasets",
+   "c": "lead exposure",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_holdout",
+  "q": "microarrays on obesity",
+  "taxid": "none",
+  "dt": "array",
+  "cond": "obesity",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "array",
+   "c": "obesity",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_holdout",
+  "q": "single-cell data of the retina",
+  "taxid": "none",
+  "dt": "scrnaseq",
+  "cond": "-",
+  "tissue": "retina",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "scrnaseq",
+   "c": "",
+   "t": "retina",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ },
+ {
+  "group": "noorg_holdout",
+  "q": "trials for migraine",
+  "taxid": "none",
+  "dt": "clinical",
+  "cond": "migraine",
+  "tissue": "-",
+  "gene": "-",
+  "control": "-",
+  "F": {
+   "o": "",
+   "d": "clinical",
+   "c": "migraine",
+   "t": "",
+   "g": "",
+   "k": ""
+  },
+  "r": {
+   "organism": true,
+   "dataType": true,
+   "condition": true,
+   "tissue": true,
+   "gene": true,
+   "control": true
+  }
+ }
+]

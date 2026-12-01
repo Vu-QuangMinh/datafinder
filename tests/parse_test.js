@@ -13,7 +13,7 @@ for (const l of lines) { if (l.startsWith('## ')) { group = l.slice(3).trim(); c
     const o = VOCAB.organisms.find(o => o.name === F.organism);
     const has = (exp, got, syn) => exp === '-' ? !got : !!got && [got, ...(syn || [])].some(x => x.toLowerCase().includes(exp.toLowerCase().slice(0, Math.max(4, exp.length - 2))));
     const r = {
-      organism: c.taxid === '-' ? true : o ? String(o.taxid) === c.taxid : F.organism ? 'lookup' : false,
+      organism: c.taxid === 'none' ? !F.organism : c.taxid === '-' ? true : o ? String(o.taxid) === c.taxid : F.organism ? 'lookup' : false,
       dataType: (c.dt === '-' ? '' : c.dt) === F.dataType,
       condition: has(c.cond, F.condition, F.syn.condition),
       tissue: has(c.tissue, F.tissue, F.syn.tissue),
