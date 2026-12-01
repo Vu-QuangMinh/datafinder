@@ -231,16 +231,26 @@ function orgTerms(F) {
   const generic = ["patient", "patients", "people", "worm", "worms", "fly", "flies", "frog", "corn"];
   return uniq([F.organismName, sp ? `${g[0]}. ${sp}` : "", ...F.organismCommon.filter(c => !generic.includes(c)).slice(0, 3)]);
 }
-function paperQuery(F) {
-  let kw = uniq([...termsFor(F, "condition"), ...termsFor(F, "tissue"), ...termsFor(F, "gene")]).slice(0, 30);
-  if (!kw.length) kw = termsFor(F, "dataType").slice(0, 5);
-  return `(${orgTerms(F).map(q).join(" OR ")})` + (kw.length ? ` AND (${kw.map(q).join(" OR ")})` : "");
+// Strict search: every field you filled must match (synonyms within a field are OR).
+// Loose search: only the main field (condition, else gene, else tissue) must match; it fills the lower tiers.
+const MAIN = ["condition", "gene", "tissue"];
+function paperQuery(F, strict = true) {
+  const fields = MAIN.filter(k => F[k]);
+  const use = strict ? fields : fields.slice(0, 1);
+  const clauses = use.map(k => `(${termsFor(F, k).slice(0, 20).map(q).join(" OR ")})`);
+  if (!clauses.length && F.dataType) clauses.push(`(${termsFor(F, "dataType").slice(0, 5).map(q).join(" OR ")})`);
+  return [`(${orgTerms(F).map(q).join(" OR ")})`, ...clauses].join(" AND ");
+}
+async function epmc(query) {
+  const u = `${EBI}/europepmc/webservices/rest/search?format=json&resultType=core&pageSize=100&query=${encodeURIComponent(query)}`;
+  return (await fetch(u)).json();
 }
 async function fetchPapers(F) {
-  const query = paperQuery(F);
-  const u = `${EBI}/europepmc/webservices/rest/search?format=json&resultType=core&pageSize=100&query=${encodeURIComponent(query)}`;
-  const j = await (await fetch(u)).json();
-  return { total: j.hitCount, query, results: j.resultList.result };
+  const strictQ = paperQuery(F, true), looseQ = paperQuery(F, false);
+  const a = await epmc(strictQ);
+  if (strictQ === looseQ || a.hitCount >= 60) return { total: a.hitCount, query: strictQ, results: a.resultList.result };
+  const b = await epmc(looseQ), seen = new Set(a.resultList.result.map(r => r.id));
+  return { total: b.hitCount, query: looseQ, results: [...a.resultList.result, ...b.resultList.result.filter(r => !seen.has(r.id))] };
 }
 const strip = s => s ? new DOMParser().parseFromString(s, "text/html").body.textContent : "";
 function processPapers(F, raw) {
@@ -269,22 +279,27 @@ function classify(r) {
   return d ? d.key : "other";
 }
 const enaSafe = t => t.toLowerCase().replace(/[^a-z0-9 \-]/g, "").trim();
-function enaQuery(F) {
-  const kw = uniq([...termsFor(F, "condition"), ...termsFor(F, "tissue"), ...termsFor(F, "gene")].map(enaSafe)).filter(t => t.length >= 4).slice(0, 14);
+function enaQuery(F, strict = true) {
+  const clause = k => {
+    const kw = uniq(termsFor(F, k).map(enaSafe)).filter(t => t.length >= 4 || (k === "gene" && t.length >= 3)).slice(0, 8);
+    return kw.length ? `(${kw.flatMap(t => ["study_title", "experiment_title", "sample_title", "sample_description"].map(f => `${f}="*${t}*"`)).join(" OR ")})` : "";
+  };
+  const fields = MAIN.filter(k => F[k]);
+  const parts = [`tax_tree(${F.taxid})`, ...(strict ? fields : fields.slice(0, 1)).map(clause).filter(Boolean)];
   const dt = V.dataTypes.find(d => d.key === F.dataType);
-  let query = `tax_tree(${F.taxid})`;
-  if (kw.length) query += ` AND (${kw.flatMap(t => ["study_title", "experiment_title", "sample_title", "sample_description"].map(f => `${f}="*${t}*"`)).join(" OR ")})`;
-  else if (dt && dt.strategies.length) query += ` AND (${dt.strategies.map(s => `library_strategy="${s}"`).join(" OR ")})`;
-  return query;
+  if (dt && dt.strategies.length && (strict || parts.length === 1)) parts.push(`(${dt.strategies.map(s => `library_strategy="${s}"`).join(" OR ")})`);
+  return parts.join(" AND ");
 }
+const enaPost = (path, p) => fetch(`${EBI}/ena/portal/api/${path}`, { method: "POST", body: new URLSearchParams({ result: "read_run", format: "json", ...p }) }).then(r => r.ok ? r.json() : Promise.reject(r.status));
 async function fetchRuns(F) {
-  const query = enaQuery(F);
-  const body = p => new URLSearchParams({ result: "read_run", query, ...p });
-  const [cnt, runs] = await Promise.all([
-    fetch(`${EBI}/ena/portal/api/count`, { method: "POST", body: body({ format: "json" }) }).then(r => r.json()).catch(() => null),
-    fetch(`${EBI}/ena/portal/api/search`, { method: "POST", body: body({ fields: ENA_FIELDS, limit: "2000", format: "json" }) }).then(r => r.ok ? r.json() : [])
+  const strictQ = enaQuery(F, true), looseQ = enaQuery(F, false), both = strictQ !== looseQ;
+  const [cnt, a, b] = await Promise.all([
+    enaPost("count", { query: looseQ }).catch(() => null),
+    enaPost("search", { query: strictQ, fields: ENA_FIELDS, limit: "2000" }),
+    both ? enaPost("search", { query: looseQ, fields: ENA_FIELDS, limit: "2000" }).catch(() => []) : []
   ]);
-  return { query, total: cnt ? +(cnt.count ?? cnt[0]?.count ?? runs.length) : runs.length, runs };
+  const seen = new Set(a.map(r => r.run_accession)), runs = [...a, ...b.filter(r => !seen.has(r.run_accession))];
+  return { query: looseQ, total: cnt ? +(cnt.count ?? cnt[0]?.count ?? runs.length) : runs.length, runs };
 }
 async function fetchPride(F) {
   if (F.dataType && F.dataType !== "proteomics") return [];
@@ -406,7 +421,7 @@ function papersHTML(P, F) {
 function dataHTML(D, F) {
   const groups = D.groups.filter(g => g.s.tier === state.dtier);
   const runs = groups.flatMap(g => g.runs);
-  const note = `<p class="note">Found ${fmtN(D.total)} sequencing runs in ENA (mirrors NCBI SRA and DDBJ)${D.prideCount ? ` and ${D.prideCount} PRIDE proteomics projects` : ""}, in ${fmtN(D.groups.length)} studies. Each study is grouped by how many of your fields its titles and sample descriptions mention.${D.total > 2000 ? " Only the first 2,000 runs are shown; add detail to your question to narrow it." : ""}</p>`;
+  const note = `<p class="note">Found ${fmtN(D.total)} sequencing runs in ENA (mirrors NCBI SRA and DDBJ)${D.prideCount ? ` and ${D.prideCount} PRIDE proteomics projects` : ""}, in ${fmtN(D.groups.length)} studies. Each study is grouped by how many of your fields its titles and sample descriptions mention.${D.total > D.groups.reduce((a, g) => a + g.runs.length, 0) ? ` Showing ${fmtN(D.groups.reduce((a, g) => a + g.runs.length, 0))} of them: every run that matches all your fields, then others that match your main field. Add detail to narrow it.` : ""}</p>`;
   if (!groups.length) return note + `<p class="empty">No studies in this group.</p>`;
   const order = V.dataTypes.map(d => d.key).sort((a, b) => (b === F.dataType) - (a === F.dataType));
   const tierBar = `<div class="dl"><span>All ${fmtN(runs.length)} runs in this group, ${fmtB(runs.reduce((a, r) => a + runBytes(r), 0))}:</span>
