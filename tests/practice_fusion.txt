@@ -1,0 +1,12 @@
+# Practice questions for the query-fusion change (Dec 1). Written fresh; NOT benchmark questions.
+# Measured live: fusion on vs off, pooled "very similar" items found by each, and time.
+rna-seq of mouse kidney after cisplatin injury
+zebrafish heart regeneration single cell
+arabidopsis root salt stress proteomics
+human lung fibroblasts TGF-beta
+drosophila gut infection with Pseudomonas
+rice seedlings submergence tolerance SUB1A
+pig intestine weaning stress microbiome
+chicken muscle heat stress metabolomics
+yeast oxidative stress H2O2 transcriptome
+human placenta preeclampsia

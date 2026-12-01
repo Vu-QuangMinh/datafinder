@@ -17,16 +17,18 @@ window.DF_SOURCES = (() => {
   const clip = s => { s = String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(); return s.length > 400 ? s.slice(0, 400).replace(/\s\S*$/, "") + "…" : s; };
 
   // EBI Search covers PRIDE, MetaboLights, PDBe and BioStudies (incl. BioImage Archive / EMPIAR) with one API
-  const ebiSearch = (domain, dk, link, extra = "") => async (org, fields) => {
+  const ebiSearch = (domain, dk, link, extra = "") => async (org, fields, F, opt) => {
     const run = async strict => {
       const q = boolQuery(org, fields, strict) + extra;
       const j = await get(`${EBI}/ebisearch/ws/rest/${domain}?query=${encodeURIComponent(q)}&format=json&size=100&fields=name,description`);
       return { total: j.hitCount || 0, items: (j.entries || []).map(e => ({ study: e.acc || e.id, title: clip(e.fields?.name?.[0]), desc: clip(e.fields?.description?.[0]), link: link(e.acc || e.id), dk, source: domain })) };
     };
-    return strictThenLoose(run, fields);
+    return strictThenLoose(run, fields, opt);
   };
-  async function strictThenLoose(run, fields) {
+  // opt.single: run only the version given (the page asks several versions itself and fuses them)
+  async function strictThenLoose(run, fields, opt) {
     const a = await run(true);
+    if (opt && opt.single) return a;
     if (fields.length < 2 || a.items.length >= 20) return a;
     const b = await run(false).catch(() => ({ total: a.total, items: [] }));
     const seen = new Set(a.items.map(i => i.study));
@@ -34,10 +36,10 @@ window.DF_SOURCES = (() => {
   }
 
   const S = {
-    proteomics: { name: "PRIDE", run: ebiSearch("pride", "proteomics", a => `https://www.ebi.ac.uk/pride/archive/projects/${a}`) },
-    metabolomics: { name: "MetaboLights", run: ebiSearch("metabolights", "metabolomics", a => `https://www.ebi.ac.uk/metabolights/${a}`) },
-    structure: { name: "PDBe (Protein Data Bank)", run: ebiSearch("pdbe", "structure", a => `https://www.ebi.ac.uk/pdbe/entry/pdb/${a}`) },
-    imaging: { name: "BioImage Archive / EMPIAR", run: ebiSearch("biostudies", "imaging", a => `https://www.ebi.ac.uk/biostudies/studies/${a}`, " AND collection:BioImages") },
+    proteomics: { name: "PRIDE", multi: true, run: ebiSearch("pride", "proteomics", a => `https://www.ebi.ac.uk/pride/archive/projects/${a}`) },
+    metabolomics: { name: "MetaboLights", multi: true, run: ebiSearch("metabolights", "metabolomics", a => `https://www.ebi.ac.uk/metabolights/${a}`) },
+    structure: { name: "PDBe (Protein Data Bank)", multi: true, run: ebiSearch("pdbe", "structure", a => `https://www.ebi.ac.uk/pdbe/entry/pdb/${a}`) },
+    imaging: { name: "BioImage Archive / EMPIAR", multi: true, run: ebiSearch("biostudies", "imaging", a => `https://www.ebi.ac.uk/biostudies/studies/${a}`, " AND collection:BioImages") },
 
     // NCBI GEO series measured on microarrays (array data is not in ENA)
     array: { name: "NCBI GEO", run: async (org, fields, F) => {
@@ -74,14 +76,14 @@ window.DF_SOURCES = (() => {
     } },
 
     // DataCite indexes Zenodo, Figshare, Dryad and most university repositories
-    datasets: { name: "DataCite (Zenodo, Figshare, Dryad…)", run: async (org, fields) => {
+    datasets: { name: "DataCite (Zenodo, Figshare, Dryad…)", multi: true, run: async (org, fields, F, opt) => {
       const run = async strict => {
         const q = boolQuery(org, fields, strict);
         const j = await get(`https://api.datacite.org/dois?resource-type-id=dataset&page[size]=100&query=${encodeURIComponent(q)}`);
         return { total: j.meta?.total || 0, items: (j.data || []).map(d => { const a = d.attributes || {};
           return { study: a.doi, title: clip(a.titles?.[0]?.title), desc: clip(`${a.publisher || ""} ${a.publicationYear || ""}. ${(a.descriptions || [])[0]?.description || ""}`), link: `https://doi.org/${a.doi}`, dk: "datasets", source: "datacite" }; }) };
       };
-      return strictThenLoose(run, fields);
+      return strictThenLoose(run, fields, opt);
     } }
   };
   return S;

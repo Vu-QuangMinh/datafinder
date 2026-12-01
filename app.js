@@ -288,7 +288,34 @@ async function epmc(query) {
   if (!r.ok) throw new Error("Europe PMC " + r.status);
   return r.json();
 }
+/* ---------- query variants + reciprocal rank fusion (no AI) ----------
+   Each database is asked several versions of the question, and the answer lists are merged:
+   an item scores 1/(60 + its rank) in every list it appears in, and items are sorted by the sum.
+   Versions: every field with synonyms; every field as typed (no synonyms); main field only; second field only. */
+window.DF_FUSION = true; // set false in the console to compare with the single strict-then-loose search
+function variants(F) {
+  const filled = MAIN.filter(k => F[k]);
+  const sub = (keep, typed) => { const G = { ...F, syn: typed ? {} : F.syn }; for (const k of MAIN) if (!keep.includes(k)) G[k] = ""; return G; };
+  const v = [{ name: "all", F: sub(filled) }];
+  if (filled.some(k => (F.syn[k] || []).length)) v.push({ name: "typed", F: sub(filled, true) });
+  if (filled.length > 1) { v.push({ name: "main", F: sub(filled.slice(0, 1)) }); v.push({ name: "alt", F: sub(filled.slice(1, 2)) }); }
+  return v;
+}
+function fuse(lists, key) {
+  const m = new Map();
+  lists.forEach(l => l.forEach((it, i) => { const k = key(it); if (!k) return; const e = m.get(k) || { it, rrf: 0 }; e.rrf += 1 / (61 + i); m.set(k, e); }));
+  return [...m.values()].sort((a, b) => b.rrf - a.rrf).map(e => Object.assign(e.it, { rrf: e.rrf }));
+}
 async function fetchPapers(F) {
+  if (!window.DF_FUSION) return fetchPapersSingle(F);
+  const qs = uniq(variants(F).map(v => paperQuery(v.F, true)));
+  const res = await Promise.all(qs.map(q => epmc(q).catch(() => null)));
+  const ok = res.filter(Boolean);
+  if (!ok.length) throw new Error("Europe PMC failed");
+  return { total: Math.max(...ok.map(r => r.hitCount || 0)), strict: res[0] ? res[0].hitCount : 0, query: qs[0], versions: qs.length,
+    results: fuse(ok.map(r => r.resultList.result), r => r.id) };
+}
+async function fetchPapersSingle(F) {
   const strictQ = paperQuery(F, true), looseQ = paperQuery(F, false);
   const a = await epmc(strictQ);
   if (strictQ === looseQ || a.hitCount >= 60) return { total: a.hitCount, strict: a.hitCount, query: strictQ, results: a.resultList.result };
@@ -341,17 +368,21 @@ const enaPost = (path, p) => timed(`${EBI}/ena/portal/api/${path}`, { method: "P
 async function fetchRuns(F) {
   if (F.dataType && !SEQ_TYPES.includes(F.dataType)) return { skipped: true, total: 0, runs: [], query: "" };
   const strictQ = enaQuery(F, true), looseQ = enaQuery(F, false), both = strictQ !== looseQ;
-  let [cnt, a, b] = await Promise.all([
+  // extra version with fusion on: the second field alone (the main field alone is the loose search)
+  const alt = window.DF_FUSION ? variants(F).find(v => v.name === "alt") : null;
+  const altQ = alt ? enaQuery(alt.F, false) : "";
+  let [cnt, a, b, c] = await Promise.all([
     enaPost("count", { query: looseQ }).catch(() => null),
     enaPost("search", { query: strictQ, fields: ENA_FIELDS, limit: "2000" }).catch(() => null),
-    both ? enaPost("search", { query: looseQ, fields: ENA_FIELDS, limit: "500" }).catch(() => null) : []
+    both ? enaPost("search", { query: looseQ, fields: ENA_FIELDS, limit: "500" }).catch(() => null) : [],
+    altQ && altQ !== looseQ && altQ !== strictQ ? enaPost("search", { query: altQ, fields: ENA_FIELDS, limit: "500" }).catch(() => []) : []
   ]);
   // never show "0 studies" silently: if ENA counted runs but sent no list, treat it as a failed answer so the user can retry
   if (a === null && (b === null || !b.length)) throw new Error("ENA search failed");
   const total = cnt ? +(cnt.count ?? cnt[0]?.count ?? 0) : 0;
   if (total > 0 && !(a || []).length && !(b || []).length) throw new Error("ENA counted runs but returned none");
   a = a || []; b = b || [];
-  const seen = new Set(a.map(r => r.run_accession)), runs = [...a, ...b.filter(r => !seen.has(r.run_accession))];
+  const runs = fuse([a, b, c || []], r => r.run_accession);
   return { query: looseQ, strict: a.length, loose: both, total: cnt ? +(cnt.count ?? cnt[0]?.count ?? runs.length) : runs.length, runs };
 }
 // Other databases (see sources.js). With "Any data type" all are searched; otherwise only the one for that type.
@@ -360,7 +391,16 @@ async function fetchOther(F) {
   const S = window.DF_SOURCES, want = F.dataType ? [F.dataType] : Object.keys(S);
   const keys = want.filter(k => S[k] && !(S[k].humanOnly && F.taxid && F.taxid !== 9606));
   const fields = MAIN.filter(k => F[k]).map(k => termsFor(F, k));
-  const out = await Promise.all(keys.map(k => S[k].run(orgTerms(F), fields, F).then(r => ({ k, ...r })).catch(() => ({ k, failed: true, total: 0, items: [] }))));
+  const one = k => S[k].run(orgTerms(F), fields, F).then(r => ({ k, ...r }));
+  // sources marked multi are asked every version of the question and the lists are fused
+  const many = async k => {
+    const fl = uniq(variants(F).map(v => JSON.stringify(MAIN.filter(f => v.F[f]).map(f => termsFor(v.F, f))))).map(s => JSON.parse(s));
+    const rs = await Promise.all(fl.map(f => S[k].run(orgTerms(F), f, F, { single: true }).catch(() => null)));
+    const ok = rs.filter(Boolean);
+    if (!ok.length) throw new Error(k + " failed");
+    return { k, total: Math.max(...ok.map(r => r.total)), items: fuse(ok.map(r => r.items), i => i.study) };
+  };
+  const out = await Promise.all(keys.map(k => (window.DF_FUSION && S[k].multi ? many(k) : one(k)).catch(() => ({ k, failed: true, total: 0, items: [] }))));
   return out.map(o => ({ ...o, name: S[o.k].name }));
 }
 function processData(F, raw) {
@@ -375,7 +415,8 @@ function processData(F, raw) {
   for (const src of raw.other || []) for (const it of src.items) if (it.study && !groups.has(it.study))
     groups.set(it.study, { study: it.study, title: it.title, dk: it.dk, runs: [], ext: it, srcName: src.name, text: `${it.title} ${it.desc}` });
   const list = [...groups.values()];
-  for (const g of list) g.s = score(F, g.text, F.dataType ? g.dk === F.dataType : undefined);
+  for (const g of list) { g.s = score(F, g.text, F.dataType ? g.dk === F.dataType : undefined); g.rrf = g.ext ? g.ext.rrf || 0 : Math.max(0, ...g.runs.map(r => r.rrf || 0)); }
+  if (window.DF_FUSION) list.sort((x, y) => y.rrf - x.rrf);
   return { total: raw.total, strict: raw.strict, loose: raw.loose, query: raw.query, groups: list, other: (raw.other || []).map(o => ({ name: o.name, total: o.total, failed: o.failed })), enaSkipped: raw.skipped };
 }
 
