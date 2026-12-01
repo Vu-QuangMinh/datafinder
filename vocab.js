@@ -127,7 +127,7 @@ window.VOCAB = {
     "exposed", "exposure", "treated", "treatment", "fed", "after", "during", "following", "upon", "when", "how", "affect", "affects", "effect", "effects", "response", "responses", "versus", "vs",
     "we", "anything", "anyone", "someone", "somebody", "already", "did", "want", "study", "studying", "react", "reacts", "sequenced", "that", "this", "those",
     "looked", "model", "models", "dying", "isolates", "isolate", "strains", "strain", "stimulated", "stimulation", "derived", "using", "use", "like", "there's", "it", "they",
-    "samples", "sample", "studies", "study", "experiments", "sequencing", "seq", "public", "publicly", "can", "i", "get", "about", "known", "please", "condition", "conditions"],
+    "genes", "change", "changes", "changed", "changing", "differ", "differences", "happens", "happen", "lab", "weeks", "days", "hours", "samples", "sample", "studies", "study", "experiments", "sequencing", "seq", "public", "publicly", "can", "i", "get", "about", "known", "please", "condition", "conditions"],
 
   controls: ["control", "controls", "wild type", "wild-type", "wildtype", "untreated", "mock", "vehicle", "baseline", "healthy", "normal"],
   // extra control words that belong with a condition group (matched by the group's first word)

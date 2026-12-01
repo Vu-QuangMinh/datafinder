@@ -98,7 +98,7 @@ function parseQuestion(q) {
   const myOrg = V.organisms.find(o => o.name === F.organism);
   if (myOrg) used.push(myOrg.name.toLowerCase(), ...myOrg.syn); // drop every name of the organism, not just the one matched
   for (const u of used) rest = rest.split(" " + dash(u) + " ").join(" ");
-  rest = rest.split(" ").filter(w => w && !V.filler.includes(w) && !V.generic.includes(w)).join(" ");
+  rest = rest.split(" ").filter(w => w && !/^\d+$/.test(w) && !V.filler.includes(w) && !V.generic.includes(w)).join(" ");
   if (cond) {
     F.syn.condition = cond.group;
     if (cond.m !== cond.term.toLowerCase()) rest = norm(rest).split(" " + dash(cond.m) + " ").join(" " + dash(cond.term) + " ").trim(); // fix spelling
@@ -114,6 +114,14 @@ function parseQuestion(q) {
     const whole = clean(ctrl);
     F.control = whole && whole.split(" ").length <= 3 ? whole : c ? c.term : whole;
   }
+  // typo fixes ("Did you mean"), and words we could not place in any box
+  const dashed = x => x.toLowerCase().replace(/-/g, " ");
+  F.fixes = [org, dt, tis, cond].filter(m => m && ![m.term, m.term + "s", m.term + "es"].map(dashed).includes(dashed(m.m)))
+    .map(m => ({ typed: m.m, meant: m.term }));
+  const known = dashed([F.organism, ...(myOrg ? myOrg.syn : []), F.condition, F.tissue, F.gene, F.control, ...used, ...F.fixes.map(f => f.typed),
+    ...(F.syn.condition || []), ...(F.syn.tissue || [])].join(" ")).split(" ");
+  F.unused = uniq(dashed(norm(q)).split(" ").filter(w => w.length > 2 && !/^\d+$/.test(w) && !known.includes(w) && !V.filler.includes(w) && !V.generic.includes(w)
+    && !["versus", "compared", "relative", "against", "than", "rather"].includes(w)));
   return F;
 }
 
@@ -151,6 +159,14 @@ function renderFields(F) {
     return box(k, `<input id="f-${k}" value="${esc(F[k])}" placeholder="${{ condition: "e.g. hypoxia", control: "e.g. control", tissue: "e.g. liver (optional)", gene: "e.g. hif-1 (optional)" }[k]}">`, syn(k) + (k === "condition" && F.condition ? `<p class="hint" id="condhint">${F.recognized ? "Recognised. Related words are added above; edit them freely." : "Not in our word list yet, so it will be searched as typed and word by word."}</p>` : ""));
   }).join("");
   $("#fieldsWrap").hidden = false;
+  const tips = [];
+  if (F.fixes?.length) tips.push(`Did you mean ${F.fixes.map(f => `<b>${esc(f.meant)}</b> (you typed “${esc(f.typed)}”)`).join(", ")}? We searched the corrected spelling.`);
+  if (F.unused?.length) tips.push(`We didn't use: ${F.unused.map(w => `<b>${esc(w)}</b>`).join(", ")}. If a word matters, type it into the right box below.`);
+  if (!F.organism) tips.push("We couldn't find an organism. Please type one in the Organism box (common names like “mouse” or “zebrafish” work).");
+  if (F.organism && !F.condition && !F.tissue && !F.gene) tips.push("Tip: add a condition (e.g. hypoxia, heat stress, a drug) so the results are about your question, not everything on this organism.");
+  if (F.condition && !F.recognized && !(F.syn.condition || []).length) tips.push(`“${esc(F.condition)}” isn't in our word list, so it's searched as typed. Add other words for it in the “also search for” line to widen the search.`);
+  $("#readtips").innerHTML = tips.map(t => `<li>${t}</li>`).join("");
+  $("#readtips").hidden = !tips.length;
   for (const el of document.querySelectorAll("#fields input, #fields select")) el.addEventListener("input", sentence);
   $("#f-organism").addEventListener("input", orgSuggest);
   sentence();
@@ -164,7 +180,7 @@ function readFields() {
 function sentence() {
   const F = readFields(), dt = V.dataTypes.find(d => d.key === F.dataType);
   const b = (v, ph) => v ? `<b>${esc(v)}</b>` : `<i>${ph}</i>`;
-  $("#sentence").innerHTML = `What ${b(dt ? dt.label : "", "any")} data exists for ${b(F.gene, "any gene")} in ${b(F.tissue, "any tissue")} of ${b(F.organism, "[organism]")} under ${b(F.condition, "any condition")} compared to ${b(F.control, "anything")}?`;
+  $("#sentence").innerHTML = `What ${dt ? b(dt.label) + " data" : b("", "data of any type")} exists for ${b(F.gene, "any gene")} in ${b(F.tissue, "any tissue")} of ${b(F.organism, "[organism]")} under ${b(F.condition, "any condition")} compared to ${b(F.control, "anything")}?`;
 }
 let sugTimer;
 function orgSuggest(e) {
@@ -248,9 +264,9 @@ async function epmc(query) {
 async function fetchPapers(F) {
   const strictQ = paperQuery(F, true), looseQ = paperQuery(F, false);
   const a = await epmc(strictQ);
-  if (strictQ === looseQ || a.hitCount >= 60) return { total: a.hitCount, query: strictQ, results: a.resultList.result };
+  if (strictQ === looseQ || a.hitCount >= 60) return { total: a.hitCount, strict: a.hitCount, query: strictQ, results: a.resultList.result };
   const b = await epmc(looseQ), seen = new Set(a.resultList.result.map(r => r.id));
-  return { total: b.hitCount, query: looseQ, results: [...a.resultList.result, ...b.resultList.result.filter(r => !seen.has(r.id))] };
+  return { total: b.hitCount, strict: a.hitCount, query: looseQ, results: [...a.resultList.result, ...b.resultList.result.filter(r => !seen.has(r.id))] };
 }
 const strip = s => s ? new DOMParser().parseFromString(s, "text/html").body.textContent : "";
 function processPapers(F, raw) {
@@ -267,7 +283,7 @@ function processPapers(F, raw) {
     it.s = score(F, `${it.title} ${it.abstract} ${(p.keywordList?.keyword || []).join(" ")}`);
     return it;
   });
-  return { total: raw.total, query: raw.query, open: items.filter(i => i.free), closed: items.filter(i => !i.free) };
+  return { total: raw.total, strict: raw.strict, query: raw.query, open: items.filter(i => i.free), closed: items.filter(i => !i.free) };
 }
 
 /* ---------- data (ENA + PRIDE) ---------- */
@@ -301,7 +317,7 @@ async function fetchRuns(F) {
     both ? enaPost("search", { query: looseQ, fields: ENA_FIELDS, limit: "2000" }).catch(() => []) : []
   ]);
   const seen = new Set(a.map(r => r.run_accession)), runs = [...a, ...b.filter(r => !seen.has(r.run_accession))];
-  return { query: looseQ, total: cnt ? +(cnt.count ?? cnt[0]?.count ?? runs.length) : runs.length, runs };
+  return { query: looseQ, strict: a.length, loose: both, total: cnt ? +(cnt.count ?? cnt[0]?.count ?? runs.length) : runs.length, runs };
 }
 async function fetchPride(F) {
   if (F.dataType && F.dataType !== "proteomics") return [];
@@ -324,7 +340,7 @@ function processData(F, raw) {
   for (const p of raw.pride || []) groups.set(p.accession, { study: p.accession, title: p.title, dk: "proteomics", runs: [], pride: true, text: `${p.title} ${p.description}` });
   const list = [...groups.values()];
   for (const g of list) g.s = score(F, g.text, F.dataType ? g.dk === F.dataType : undefined);
-  return { total: raw.total, query: raw.query, groups: list, prideCount: (raw.pride || []).length };
+  return { total: raw.total, strict: raw.strict, loose: raw.loose, query: raw.query, groups: list, prideCount: (raw.pride || []).length };
 }
 
 /* ---------- search ---------- */
@@ -385,6 +401,16 @@ const fmtB = b => { b = +b || 0; return b > 1e9 ? (b / 1e9).toFixed(1) + " GB" :
 const fastqs = r => (r.fastq_ftp || "").split(";").filter(Boolean).map(u => "https://" + u);
 const runBytes = r => (r.fastq_bytes || "").split(";").reduce((a, b) => a + (+b || 0), 0);
 
+function resultTips(P, D, F) {
+  const t = [], filled = MAIN.filter(k => F[k]);
+  if (!D.total && !P.total) t.push("Nothing found. Try a broader or different word for the condition, or check the organism name.");
+  else {
+    if (D.loose && D.strict === 0 && D.total) t.push(`No dataset mentions all of ${filled.map(k => LABEL[k]).join(" + ")}, so the data shown matches your ${LABEL[filled[0]]} only. Try removing the ${filled.slice(1).map(k => LABEL[k]).join(" or ")}.`);
+    if (!D.total) t.push("No sequencing data mentions these words. Study titles are short, so try a simpler or more common term for the condition.");
+    if (D.total > 3000 || (P.strict ?? P.total) > 5000) t.push(`That's a lot of results. Narrow it by adding ${["tissue", "gene"].filter(k => !F[k]).concat(F.dataType ? [] : ["a data type"]).join(", ") || "more specific words"}.`);
+  }
+  return t.length ? `<ul class="tips">${t.map(x => `<li>${x}</li>`).join("")}</ul>` : "";
+}
 function renderResults() {
   const P = state.papers, D = state.data, F = state.fields;
   const pc = t => P.open.filter(i => i.s.tier === t).length;
@@ -398,7 +424,7 @@ function renderResults() {
     : TIERS.map(([k, l]) => [k, l, dc(k)]);
   const cur = state.tab === "papers" ? "ptier" : "dtier";
   $("#subtabs").innerHTML = sub.map(([k, l, n]) => `<button data-tier="${k}" aria-pressed="${state[cur] === k}">${l} <span>${n}</span></button>`).join("");
-  $("#panel").innerHTML = state.tab === "papers" ? papersHTML(P, F) : dataHTML(D, F);
+  $("#panel").innerHTML = resultTips(P, D, F) + (state.tab === "papers" ? papersHTML(P, F) : dataHTML(D, F));
 }
 
 function papersHTML(P, F) {
