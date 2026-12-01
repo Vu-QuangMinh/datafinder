@@ -10,3 +10,9 @@ pig intestine weaning stress microbiome
 chicken muscle heat stress metabolomics
 yeast oxidative stress H2O2 transcriptome
 human placenta preeclampsia
+
+# RESULTS (live, Dec 1, commit 039e84a; each question run fusion OFF then ON in the same page)
+# "Very similar" items found (pooled = union of both modes):
+#   papers: off 261, on 427 (pooled 427)   data studies: off 318, on 338
+#   fusion never found fewer very-similar items than the single search on any question
+# Time per search (papers + data): off mean 13.8 s, on mean 17.0 s
