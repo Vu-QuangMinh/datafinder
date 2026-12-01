@@ -77,8 +77,29 @@ window.VOCAB = {
     ["inflammation", "inflammatory", "lps", "lipopolysaccharide"],
     ["exercise", "training", "physical activity"],
     ["alcohol", "ethanol"],
-    ["dauer", "diapause"]
+    ["dauer", "diapause"],
+    ["crude oil", "oil", "oil spill", "oil contaminated", "oil-contaminated", "oil exposure", "petroleum", "polycyclic aromatic hydrocarbons", "polycyclic aromatic hydrocarbon", "pah", "pahs", "water accommodated fraction", "water-accommodated fraction", "waf", "deepwater horizon", "dispersant", "corexit"],
+    ["heavy metal", "heavy metals", "cadmium", "arsenic", "mercury", "copper exposure", "zinc exposure", "lead exposure", "chromium", "nickel"],
+    ["pesticide", "pesticides", "herbicide", "insecticide", "atrazine", "chlorpyrifos", "glyphosate", "imidacloprid", "neonicotinoid"],
+    ["microplastic", "microplastics", "nanoplastic", "nanoplastics", "polystyrene"],
+    ["endocrine disruptor", "endocrine disrupting", "bisphenol a", "bpa", "estradiol", "ethinylestradiol", "phthalate", "phthalates"],
+    ["pollution", "pollutant", "pollutants", "contaminated", "contamination", "toxicant", "toxicity", "ecotoxicology", "xenobiotic"],
+    ["traumatic brain injury", "tbi", "brain injury", "concussion"],
+    ["spinal cord injury", "sci"],
+    ["stroke", "ischemia", "ischaemia", "reperfusion"],
+    ["nicotine", "cigarette smoke", "smoking", "tobacco"],
+    ["radiation", "irradiation", "ionizing radiation", "uv", "ultraviolet", "x-ray"],
+    ["drug", "drug treatment", "chemotherapy", "cisplatin", "doxorubicin", "metformin", "rapamycin"]
   ],
+
+  // words too common to search on their own
+  generic: ["water", "media", "medium", "cells", "tissue", "levels", "level", "group", "groups", "model", "models", "condition", "conditions", "different", "various", "high", "low"],
+
+  // words ignored when working out the condition from what's left of a question
+  filler: ["what", "which", "is", "are", "was", "were", "there", "exist", "exists", "existing", "available", "any", "all", "data", "dataset", "datasets",
+    "for", "in", "of", "on", "at", "to", "from", "by", "with", "under", "the", "a", "an", "and", "or", "do", "does", "have", "has", "been", "find", "show", "me",
+    "exposed", "exposure", "treated", "treatment", "fed", "after", "during", "following", "upon", "when", "how", "affect", "affects", "effect", "effects", "response", "responses", "versus", "vs",
+    "samples", "sample", "studies", "study", "experiments", "sequencing", "seq", "public", "publicly", "can", "i", "get", "about", "known", "please", "condition", "conditions"],
 
   controls: ["control", "controls", "wild type", "wild-type", "wildtype", "untreated", "mock", "vehicle", "baseline", "healthy", "normal"],
   // extra control words that belong with a condition group (matched by the group's first word)
@@ -103,6 +124,7 @@ window.VOCAB = {
     "What data exist for C. elegans under anaerobic versus control?",
     "What RNA-seq exists for HIF1A in liver of mouse under hypoxia compared to normoxia?",
     "What single-cell RNA-seq exists in brain of zebrafish under heat stress compared to control?",
-    "What ChIP-seq exists in Arabidopsis under drought versus well-watered?"
+    "What ChIP-seq exists in Arabidopsis under drought versus well-watered?",
+    "What RNA-seq data is available for zebrafish in oil contaminated water?"
   ]
 };

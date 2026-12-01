@@ -28,6 +28,8 @@ const norm = s => " " + s.toLowerCase().replace(/[?!,;:()"]/g, " ").replace(/\.\
 function findPhrase(text, phrase) {
   const t = norm(text), p = phrase.toLowerCase();
   if (t.includes(" " + p + " ")) return p;
+  if (t.replace(/-/g, " ").includes(" " + p.replace(/-/g, " ") + " ")) return p; // crude-oil = crude oil
+  for (const suf of ["s", "es"]) if (t.includes(" " + p + suf + " ")) return p + suf; // livers = liver
   if (!p.includes(" ") && p.length >= 6) {
     for (const tok of t.split(" ")) {
       if (tok.length < 4 || Math.abs(tok.length - p.length) > 2) continue;
@@ -42,7 +44,7 @@ function bestMatch(text, groups) {
     const m = findPhrase(text, term);
     if (!m) continue;
     const rank = (m === term.toLowerCase() ? 1000 : 0) + term.length; // exact spellings beat close ones
-    if (!best || rank > best.rank) best = { group: g, term, rank };
+    if (!best || rank > best.rank) best = { group: g, term, rank, m };
   }
   return best;
 }
@@ -56,22 +58,20 @@ function parseQuestion(q) {
   const F = { dataType: "", gene: "", tissue: "", organism: "", condition: "", control: "", syn: {} };
   const [main, ctrl] = splitComparison(q);
 
-  const org = bestMatch(q, V.organisms.map(o => [o.name.toLowerCase(), ...o.syn]));
-  if (org) F.organism = V.organisms.find(o => o.name.toLowerCase() === org.group[0]).name;
-  else { const m = q.match(/\b([A-Z][a-z]+\.?\s[a-z]{3,})\b/); if (m) F.organism = m[1]; }
+  const ORGS = V.organisms.map(o => [o.name.toLowerCase(), ...o.syn]);
+  const used = []; // words already explained by organism, data type, tissue or gene
+  const org = bestMatch(q, ORGS);
+  if (org) { F.organism = V.organisms.find(o => o.name.toLowerCase() === org.group[0]).name; used.push(org.m); }
+  else { const m = q.match(/\b([A-Z][a-z]+\.?\s[a-z]{3,})\b/); if (m) { F.organism = m[1]; used.push(m[1].toLowerCase()); } }
 
   const dt = bestMatch(q, V.dataTypes.map(d => [d.label.toLowerCase(), ...d.syn]));
-  if (dt) F.dataType = V.dataTypes.find(d => d.label.toLowerCase() === dt.group[0]).key;
-
-  const cond = bestMatch(main, V.conditions);
-  if (cond) { F.condition = cond.term; F.syn.condition = cond.group; }
-  else { const m = main.match(/\bunder\s+(.+?)(?:\s+\b(?:in|of|for)\b\s|$)/i); if (m) F.condition = clean(m[1]); }
+  if (dt) { F.dataType = V.dataTypes.find(d => d.label.toLowerCase() === dt.group[0]).key; used.push(dt.m); }
 
   const tis = bestMatch(main, V.tissues);
-  if (tis) { F.tissue = tis.term; F.syn.tissue = tis.group; }
+  if (tis) { F.tissue = tis.term; F.syn.tissue = tis.group; used.push(tis.m); }
   else {
     const m = main.match(/\bin\s+(?:the\s+)?([a-z][a-z \-]{2,30}?)\s+(?:of|from|under)\b/i);
-    if (m && !bestMatch(m[1], V.organisms.map(o => [o.name.toLowerCase(), ...o.syn]))) F.tissue = clean(m[1]);
+    if (m && !bestMatch(m[1], ORGS)) { F.tissue = clean(m[1]); used.push(F.tissue.toLowerCase()); }
   }
 
   const notGene = w => V.notGenes.includes(w.toUpperCase()) || V.dataTypes.some(d => d.syn.includes(w.toLowerCase()))
@@ -80,10 +80,28 @@ function parseQuestion(q) {
   const forM = main.match(/\bfor\s+(?:the\s+)?(?:gene\s+)?([A-Za-z0-9\-]+)/);
   if (forM && geneLike(forM[1]) && !notGene(forM[1])) F.gene = forM[1];
   else for (const w of q.split(/[\s,?()]+/)) if (w && geneLike(w) && !notGene(w) && !/^\d/.test(w) && !findPhrase(F.organism, w)) { F.gene = w; break; }
+  if (F.gene) used.push(F.gene.toLowerCase());
+
+  // whatever is left of the question (minus filler words) describes the condition
+  const dash = x => x.replace(/-/g, " ");
+  let rest = dash(norm(main));
+  for (const u of used) rest = rest.split(" " + dash(u) + " ").join(" ");
+  rest = rest.split(" ").filter(w => w && !V.filler.includes(w)).join(" ");
+  const cond = bestMatch(main, V.conditions);
+  if (cond) {
+    F.syn.condition = cond.group;
+    if (cond.m !== cond.term.toLowerCase()) rest = norm(rest).split(" " + dash(cond.m) + " ").join(" " + dash(cond.term) + " ").trim(); // fix spelling
+    F.condition = (" " + dash(rest) + " ").includes(" " + dash(cond.term) + " ") && dash(rest).split(" ").length <= 3 ? rest : cond.term;
+    F.recognized = cond.group[0];
+  } else {
+    const m = main.match(/\b(?:under|exposed to|treated with|exposure to|after)\s+(.+?)(?:\s+\b(?:in|of|for)\b\s|$)/i);
+    F.condition = m ? clean(m[1]) : rest.split(" ").length <= 6 ? rest : "";
+  }
 
   if (ctrl.trim()) {
     const c = bestMatch(ctrl, [V.controls, ...Object.values(V.controlFor)]);
-    F.control = c ? c.term : clean(ctrl);
+    const whole = clean(ctrl);
+    F.control = whole && whole.split(" ").length <= 3 ? whole : c ? c.term : whole;
   }
   return F;
 }
@@ -91,14 +109,14 @@ function parseQuestion(q) {
 function controlSyn(F) {
   if (!F.control) return [];
   const base = V.controls.some(c => c === F.control.toLowerCase()) ? ["control", "wild type", "wild-type", "untreated", "mock"] : [];
-  const g = V.conditions.find(g => g.includes((F.condition || "").toLowerCase()));
+  const g = V.conditions.find(g => (F.syn.condition || []).includes(g[0]) || g.includes((F.condition || "").toLowerCase()));
   return uniq([...base, ...(g && V.controlFor[g[0]] || [])]);
 }
 
 // adds ontology synonyms from EBI's Ontology Lookup Service (EFO, UBERON, CL, MONDO)
 async function olsSynonyms(term) {
   try {
-    const u = `${EBI}/ols4/api/search?q=${encodeURIComponent(term)}&ontology=efo,uberon,cl,mondo&rows=5&fieldList=label,synonym`;
+    const u = `${EBI}/ols4/api/search?q=${encodeURIComponent(term)}&ontology=efo,uberon,cl,mondo,ecto,exo,chebi&rows=8&fieldList=label,synonym`;
     const j = await (await fetch(u)).json();
     const t = term.toLowerCase(), out = [];
     for (const d of j.response.docs) {
@@ -119,7 +137,7 @@ function renderFields(F) {
   $("#fields").innerHTML = FIELD_ORDER.map(k => {
     if (k === "dataType") return box(k, `<select id="f-dataType">${dtOpts}</select>`, `<p class="hint">Leave on “Any” to see every kind.</p>`);
     if (k === "organism") return box(k, `<input id="f-organism" list="orgs" value="${esc(F.organism)}" placeholder="e.g. Caenorhabditis elegans" autocomplete="off">`, `<p class="hint" id="taxhint">${F.organism ? "" : "Start typing a species name."}</p>`);
-    return box(k, `<input id="f-${k}" value="${esc(F[k])}" placeholder="${{ condition: "e.g. hypoxia", control: "e.g. control", tissue: "e.g. liver (optional)", gene: "e.g. hif-1 (optional)" }[k]}">`, syn(k));
+    return box(k, `<input id="f-${k}" value="${esc(F[k])}" placeholder="${{ condition: "e.g. hypoxia", control: "e.g. control", tissue: "e.g. liver (optional)", gene: "e.g. hif-1 (optional)" }[k]}">`, syn(k) + (k === "condition" && F.condition ? `<p class="hint" id="condhint">${F.recognized ? "Recognised. Related words are added above; edit them freely." : "Not in our word list yet, so it will be searched as typed and word by word."}</p>` : ""));
   }).join("");
   $("#fieldsWrap").hidden = false;
   for (const el of document.querySelectorAll("#fields input, #fields select")) el.addEventListener("input", sentence);
@@ -163,7 +181,10 @@ async function resolveOrganism(name) {
 /* ---------- scoring ---------- */
 function termsFor(F, k) {
   if (k === "dataType") { const d = V.dataTypes.find(d => d.key === F.dataType); return d ? uniq([d.label, ...d.syn]) : []; }
-  return uniq([F[k], ...(F.syn[k] || [])]);
+  const t = [F[k], ...(F.syn[k] || [])];
+  // a phrase we don't recognise is also searched word by word (skipping very common words)
+  if (k === "condition" && !(F.syn[k] || []).length && /\s/.test(F[k] || "")) t.push(...F[k].split(/\s+/).filter(w => w.length >= 5 && !V.generic.includes(w.toLowerCase())));
+  return uniq(t);
 }
 function hasTerm(text, terms) {
   return terms.some(t => {
@@ -224,7 +245,7 @@ function classify(r) {
 }
 const enaSafe = t => t.toLowerCase().replace(/[^a-z0-9 \-]/g, "").trim();
 function enaQuery(F) {
-  const kw = uniq([...termsFor(F, "condition"), ...termsFor(F, "tissue"), ...termsFor(F, "gene")].map(enaSafe)).filter(t => t.length >= 3).slice(0, 14);
+  const kw = uniq([...termsFor(F, "condition"), ...termsFor(F, "tissue"), ...termsFor(F, "gene")].map(enaSafe)).filter(t => t.length >= 4).slice(0, 14);
   const dt = V.dataTypes.find(d => d.key === F.dataType);
   let query = `tax_tree(${F.taxid})`;
   if (kw.length) query += ` AND (${kw.flatMap(t => ["study_title", "experiment_title", "sample_title", "sample_description"].map(f => `${f}="*${t}*"`)).join(" OR ")})`;
@@ -302,7 +323,9 @@ async function readQuestion() {
   // widen condition and tissue with ontology synonyms
   for (const k of ["condition", "tissue"]) {
     if (!F[k]) continue;
-    const extra = await olsSynonyms(F[k]);
+    const parts = [F[k], ...(F[k].includes(" ") ? F[k].split(" ").filter(w => w.length >= 4 && !V.generic.includes(w) && !V.filler.includes(w)) : [])];
+    const extra = uniq((await Promise.all(parts.slice(0, 4).map(olsSynonyms))).flat());
+    if (k === "condition" && extra.length && $("#condhint")) $("#condhint").textContent += ` Found ${extra.length} more in biology ontologies.`;
     const box = $("#s-" + k);
     if (box && extra.length) box.value = uniq([...box.value.split(","), ...extra]).filter(s => s !== F[k].toLowerCase()).join(", ");
   }
